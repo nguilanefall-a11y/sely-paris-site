@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Check,
   Shield,
   Phone,
   MessageSquare,
@@ -35,7 +34,7 @@ const MONTHLY_PLANS = [
   },
   {
     id: 'direction-integrale',
-    roman: 'Formule II',
+    roman: 'Formule II · Recommandée',
     name: 'Direction Intégrale',
     rhythm: '6 ou 7 jours / semaine · Soirées, dîners et week-ends inclus',
     priceLabel: 'Forfait mensuel fixe HT',
@@ -70,14 +69,16 @@ const MONTHLY_PLANS = [
 
 const FLEET_CHOICES = [
   {
+    num: '01',
     id: 'Mercedes-Benz Classe S',
     category: 'Berline de Présidence',
     name: 'Mercedes-Benz Classe S',
-    desc: 'La référence des conseils d’administration. Silence d’habitacle remarquable, suspension pneumatique et espace arrière conçu pour travailler ou préparer un rendez-vous.',
+    desc: 'La référence des conseils d’administration. Silence d’habitacle remarquable, suspension pneumatique et espace arrière pensé pour travailler ou préparer un rendez-vous.',
     image: '/sclass-main-new.jpg',
     specs: ['3 passagers', 'Wi-Fi privé', 'Vitrage surteinté']
   },
   {
+    num: '02',
     id: 'Mercedes-Maybach Classe S',
     category: 'Haute Direction',
     name: 'Mercedes-Maybach Classe S',
@@ -86,6 +87,7 @@ const FLEET_CHOICES = [
     specs: ['3 passagers', 'Salon First Class', 'Tablettes bureau']
   },
   {
+    num: '03',
     id: 'Mercedes-Benz Classe E',
     category: 'Discrétion Urbaine',
     name: 'Mercedes-Benz Classe E',
@@ -94,6 +96,7 @@ const FLEET_CHOICES = [
     specs: ['3 passagers', 'Format urbain', 'Hybride rechargeable']
   },
   {
+    num: '04',
     id: 'Range Rover Autobiography',
     category: 'SUV de Prestige',
     name: 'Range Rover Autobiography',
@@ -102,6 +105,7 @@ const FLEET_CHOICES = [
     specs: ['3 à 4 passagers', 'Confort longue distance', 'Grand coffre']
   },
   {
+    num: '05',
     id: 'Mercedes-Benz Classe V Salon VIP',
     category: 'Bureau Mobile & Délégation',
     name: 'Mercedes-Benz Classe V VIP',
@@ -110,12 +114,13 @@ const FLEET_CHOICES = [
     specs: ['Jusqu’à 7 passagers', 'Salon face-à-face', '7 valises']
   },
   {
+    num: '06',
     id: 'BMW i5 100% Électrique',
     category: 'Mobilité RSE / ESG',
     name: 'BMW i5 100% Électrique',
     desc: 'Silence absolu et zéro émission locale, en parfaite cohérence avec les engagements RSE et la politique carbone de votre entreprise.',
     image: '/bmw-i5-main.jpg',
-    specs: ['3 passagers', '100% Électrique', 'Conforme charte ESG']
+    specs: ['3 passagers', '100 % Électrique', 'Conforme charte ESG']
   }
 ];
 
@@ -156,7 +161,8 @@ export default function DedicatedChauffeurPage() {
   const { getCityPath, currentCity } = useCity();
 
   const [selectedPlan, setSelectedPlan] = useState('Direction Intégrale (6j/7 ou 7j/7)');
-  const [selectedVehicle, setSelectedVehicle] = useState('Mercedes-Benz Classe S');
+  const [activeVehicleIdx, setActiveVehicleIdx] = useState(0);
+  const [selectedVehicle, setSelectedVehicle] = useState(FLEET_CHOICES[0].id);
 
   const [formData, setFormData] = useState({
     role: 'Assistante de Direction',
@@ -171,24 +177,25 @@ export default function DedicatedChauffeurPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const activeVehicle = FLEET_CHOICES[activeVehicleIdx];
+
   useEffect(() => {
     document.title = 'Chauffeur Dédié Dirigeant · Forfait Mensuel | SELY Privé Paris';
   }, []);
 
-  const handleSelectPlan = (planName) => {
-    setSelectedPlan(planName);
+  const scrollToForm = () => {
     const el = document.getElementById('demande-chauffeur-dedie');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleSelectVehicle = (vehicleName) => {
-    setSelectedVehicle(vehicleName);
-    const el = document.getElementById('demande-chauffeur-dedie');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleSelectPlan = (planName) => {
+    setSelectedPlan(planName);
+    scrollToForm();
+  };
+
+  const handleChooseActiveVehicle = () => {
+    setSelectedVehicle(activeVehicle.id);
+    scrollToForm();
   };
 
   const handleChange = (e) => {
@@ -238,111 +245,134 @@ export default function DedicatedChauffeurPage() {
 
   return (
     <div className={styles.page}>
-      {/* ── 1. HERO ── */}
+      {/* ── 1. HERO ÉDITORIAL (OBSIDIENNE) ── */}
       <section className={styles.heroSection}>
-        <div className={styles.heroBackdrop}>
-          <img
-            src="/sclass_paris_hero.jpg"
-            alt="Berline de direction Mercedes Classe S avec chauffeur dédié à Paris"
-          />
-        </div>
-        <div className={styles.heroOverlay} />
+        <div className={styles.container}>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroLeft}>
+              <div className={styles.eyebrowRow}>
+                <span className={styles.hairlineGold} />
+                <span>Direction Générale · Présidence · Family Office</span>
+              </div>
 
-        <div className={styles.heroContent}>
-          <span className={styles.eyebrow}>
-            Direction Générale · Présidence · Family Office
-          </span>
-          <h1 className={styles.heroTitle}>
-            Votre Chauffeur Dédié
-            <span className={styles.heroTitleItalic}>
-              au forfait mensuel, sans contrainte.
-            </span>
-          </h1>
-          <p className={styles.heroSubtitle}>
-            Un chauffeur attitré qui connaît votre agenda, votre véhicule de prestige au choix,
-            une coordination fluide avec votre assistante de direction et une confidentialité absolue.
-            Toute la sérénité d’un chauffeur de maître, sans aucune gestion RH ni immobilisation.
-          </p>
+              <h1 className={styles.heroTitle}>
+                Votre Chauffeur Dédié
+                <span className={styles.heroTitleItalic}>
+                  au forfait mensuel.
+                </span>
+              </h1>
 
-          <div className={styles.heroActions}>
-            <a href="#demande-chauffeur-dedie" className={styles.primaryCta}>
-              Demander une proposition mensuelle
-              <ArrowRight size={15} />
-            </a>
-            <a
-              href="tel:+33184805676"
-              onClick={trackPhoneCall}
-              className={styles.secondaryCta}
-            >
-              <Phone size={15} />
-              01 84 80 56 76
-            </a>
+              <p className={styles.heroLead}>
+                Un chauffeur attitré qui connaît votre agenda, votre véhicule de prestige au choix,
+                une coordination fluide avec votre assistante de direction et une confidentialité
+                absolue — sans aucune gestion RH ni immobilisation.
+              </p>
+
+              <div className={styles.heroActions}>
+                <a href="#demande-chauffeur-dedie" className={styles.btnLight}>
+                  Recevoir une proposition
+                  <ArrowRight size={14} />
+                </a>
+                <a
+                  href="tel:+33184805676"
+                  onClick={trackPhoneCall}
+                  className={styles.btnGhostLine}
+                >
+                  <Phone size={14} />
+                  01 84 80 56 76
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.heroRight}>
+              <div className={styles.editorialFrame}>
+                <div className={styles.editorialFrameInner}>
+                  <img
+                    src="/sclass-main-new.jpg"
+                    alt="Mercedes Classe S avec chauffeur dédié à Paris"
+                  />
+                </div>
+                <div className={styles.editorialCaption}>
+                  <span>Paris · Île-de-France</span>
+                  <span>Mise à disposition mensuelle</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className={styles.heroKeyFacts}>
-            <div className={styles.keyFactItem}>
-              <span className={styles.keyFactLabel}>Facturation</span>
-              <span className={styles.keyFactValue}>Forfait mensuel HT</span>
+          <div className={styles.heroMetrics}>
+            <div className={styles.metricItem}>
+              <span className={styles.metricLabel}>Facturation</span>
+              <span className={styles.metricValue}>Forfait mensuel HT</span>
             </div>
-            <div className={styles.keyFactItem}>
-              <span className={styles.keyFactLabel}>Continuité</span>
-              <span className={styles.keyFactValue}>Garantie 365 j / an</span>
+            <div className={styles.metricItem}>
+              <span className={styles.metricLabel}>Continuité</span>
+              <span className={styles.metricValue}>Garantie 365 j / an</span>
             </div>
-            <div className={styles.keyFactItem}>
-              <span className={styles.keyFactLabel}>Flotte</span>
-              <span className={styles.keyFactValue}>Véhicule au choix</span>
+            <div className={styles.metricItem}>
+              <span className={styles.metricLabel}>Flotte</span>
+              <span className={styles.metricValue}>Véhicule au choix</span>
             </div>
-            <div className={styles.keyFactItem}>
-              <span className={styles.keyFactLabel}>Protection</span>
-              <span className={styles.keyFactValue}>NDA & option CNAPS</span>
+            <div className={styles.metricItem}>
+              <span className={styles.metricLabel}>Protection</span>
+              <span className={styles.metricValue}>NDA & agrément CNAPS</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 2. TARIF MENSUEL & FORMULES ── */}
-      <section className={styles.section} id="tarif-mensuel">
+      {/* ── 2. TARIF MENSUEL (IVOIRE CHAUD) ── */}
+      <section className={styles.sectionIvory} id="tarif-mensuel">
         <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionTag}>01 · Tarif mensuel</span>
-            <h2 className={styles.sectionTitle}>
-              Des formules mensuelles claires, adaptées à votre rythme.
-            </h2>
-            <p className={styles.sectionDesc}>
-              Un contrat lisible, une facture société unique chaque mois et zéro charge administrative.
-              Le tarif mensuel est défini avec précision selon le véhicule retenu, l’amplitude horaire
-              et le nombre de jours par semaine.
+          <div className={styles.sectionHeaderRow}>
+            <div>
+              <span className={styles.tagIvory}>
+                <span className={styles.hairlineGold} />
+                01 · Tarif mensuel
+              </span>
+              <h2 className={styles.titleIvory}>
+                Des formules mensuelles claires, adaptées à votre rythme.
+              </h2>
+            </div>
+            <p className={styles.descIvory}>
+              Un contrat lisible, une facture société unique chaque mois et zéro charge
+              administrative. Le forfait mensuel est ajusté avec précision selon le véhicule retenu,
+              l’amplitude horaire et le nombre de jours par semaine.
             </p>
           </div>
 
-          <div className={styles.plansGrid}>
+          <div className={styles.ledgerGrid}>
             {MONTHLY_PLANS.map((plan) => (
               <div
                 key={plan.id}
-                className={`${styles.planCard} ${plan.featured ? styles.planCardFeatured : ''}`}
+                className={`${styles.ledgerCol} ${plan.featured ? styles.ledgerColFeatured : ''}`}
               >
-                <span className={styles.planIndex}>{plan.roman}</span>
-                <h3 className={styles.planName}>{plan.name}</h3>
-                <p className={styles.planRhythm}>{plan.rhythm}</p>
+                <span className={styles.ledgerRoman}>{plan.roman}</span>
+                <h3 className={styles.ledgerName}>{plan.name}</h3>
+                <p className={styles.ledgerRhythm}>{plan.rhythm}</p>
 
-                <div className={styles.planPriceBlock}>
-                  <span className={styles.planPriceLabel}>{plan.priceLabel}</span>
-                  <span className={styles.planPriceValue}>{plan.priceValue}</span>
+                <div className={styles.ledgerPriceWrap}>
+                  <span className={styles.ledgerPriceLabel}>{plan.priceLabel}</span>
+                  <span className={styles.ledgerPriceVal}>{plan.priceValue}</span>
                 </div>
 
-                <ul className={styles.planList}>
+                <ul className={styles.ledgerList}>
                   {plan.items.map((item, idx) => (
-                    <li key={idx}>
-                      <Check size={15} className={styles.planCheck} />
-                      <span>{item}</span>
-                    </li>
+                    <li key={idx}>{item}</li>
                   ))}
                 </ul>
 
                 <button
                   type="button"
-                  className={styles.planBtn}
-                  onClick={() => handleSelectPlan(`${plan.name} (${plan.rhythm.split('·')[0].trim()})`)}
+                  className={styles.ledgerBtn}
+                  onClick={() => {
+                    const map = {
+                      'semaine-affaires': 'Semaine Affaires (5j/7)',
+                      'direction-integrale': 'Direction Intégrale (6j/7 ou 7j/7)',
+                      'sur-mesure-direction': 'Sur-Mesure & Family Office'
+                    };
+                    handleSelectPlan(map[plan.id] || 'Direction Intégrale (6j/7 ou 7j/7)');
+                  }}
                 >
                   Étudier cette formule
                 </button>
@@ -350,146 +380,200 @@ export default function DedicatedChauffeurPage() {
             ))}
           </div>
 
-          <div className={styles.comparisonBox}>
+          <div className={styles.comparisonRule}>
             <div>
-              <h3 className={styles.comparisonTitle}>
-                Pourquoi externaliser plutôt que salarier un chauffeur ?
+              <h3 className={styles.comparisonHeading}>
+                Externaliser plutôt que salarier un chauffeur
               </h3>
-              <p className={styles.comparisonSub}>
-                Pour une direction générale, l’abonnement mensuel SELY élimine l’ensemble des aléas
-                opérationnels et sociaux liés à un poste interne, tout en maîtrisant le budget annuel.
+              <p className={styles.comparisonLead}>
+                Pour une direction générale, l’abonnement mensuel SELY supprime l’ensemble des aléas
+                opérationnels et sociaux d’un poste interne, tout en maîtrisant le budget annuel.
               </p>
             </div>
-            <div className={styles.comparisonPoints}>
-              <div className={styles.comparisonItem}>
+            <div className={styles.comparisonTable}>
+              <div className={styles.comparisonRow}>
                 <strong>Zéro gestion RH & sociale</strong>
-                <span>Aucun recrutement, fiches de paie, congés payés ou remplacements d’arrêt maladie à organiser.</span>
+                <span>
+                  Aucun recrutement, paie, congés payés ou remplacement d’arrêt maladie à organiser.
+                </span>
               </div>
-              <div className={styles.comparisonItem}>
+              <div className={styles.comparisonRow}>
                 <strong>Aucune immobilisation</strong>
-                <span>Entretien, pneumatiques, assurance transport de personnes et véhicule relais pris en charge.</span>
+                <span>
+                  Entretien, pneumatiques, assurance transport de personnes et véhicule relais inclus.
+                </span>
               </div>
-              <div className={styles.comparisonItem}>
+              <div className={styles.comparisonRow}>
                 <strong>Souplesse contractuelle</strong>
-                <span>Ajustement possible du véhicule ou de l’amplitude selon vos périodes d’activité et voyages.</span>
+                <span>
+                  Ajustement du véhicule ou de l’amplitude selon vos périodes d’activité et voyages.
+                </span>
               </div>
-              <div className={styles.comparisonItem}>
+              <div className={styles.comparisonRow}>
                 <strong>Budget mensuel prévisible</strong>
-                <span>Une seule facture HT en fin de mois, directement intégrable en frais de direction.</span>
+                <span>
+                  Une seule facture HT en fin de mois, directement intégrable en frais de direction.
+                </span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 3. VÉHICULE AU CHOIX ── */}
-      <section className={styles.sectionAlt} id="vehicule-au-choix">
+      {/* ── 3. VÉHICULE AU CHOIX (OBSIDIENNE · SHOWCASE INTERACTIF) ── */}
+      <section className={styles.sectionDark} id="vehicule-au-choix">
         <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionTag}>02 · Véhicule au choix</span>
-            <h2 className={styles.sectionTitle}>
-              Choisissez le véhicule qui vous ressemble.
-            </h2>
-            <p className={styles.sectionDesc}>
+          <div className={styles.sectionHeaderRowDark}>
+            <div>
+              <span className={styles.tagDark}>
+                <span className={styles.hairlineGold} />
+                02 · Véhicule au choix
+              </span>
+              <h2 className={styles.titleDark}>
+                Choisissez le véhicule qui vous ressemble.
+              </h2>
+            </div>
+            <p className={styles.descDark}>
               Berline de présidence, salon mobile pour travailler en équipe, SUV statutaire ou
-              berline 100 % électrique conforme à votre charte RSE. Tous nos véhicules sont récents,
-              impeccablement entretenus et sans aucun marquage extérieur.
+              berline 100 % électrique conforme à votre charte RSE. Tous nos véhicules sont récents
+              et sans aucun marquage extérieur.
             </p>
           </div>
 
-          <div className={styles.fleetGrid}>
-            {FLEET_CHOICES.map((veh) => {
-              const isSelected = selectedVehicle === veh.id;
-              return (
-                <article
-                  key={veh.id}
-                  className={`${styles.vehicleCard} ${isSelected ? styles.vehicleCardSelected : ''}`}
+          <div className={styles.showcaseLayout}>
+            {/* Featured Stage */}
+            <div className={styles.showcaseStage}>
+              <div className={styles.stageFrame}>
+                <div className={styles.stageImgWrap}>
+                  <img src={activeVehicle.image} alt={activeVehicle.name} />
+                </div>
+              </div>
+
+              <div className={styles.stageDetails}>
+                <div>
+                  <span className={styles.stageCat}>{activeVehicle.category}</span>
+                  <h3 className={styles.stageTitle}>{activeVehicle.name}</h3>
+                  <p className={styles.stageDesc}>{activeVehicle.desc}</p>
+                </div>
+              </div>
+
+              <div className={styles.stageSpecsRow}>
+                <div className={styles.stageSpecsList}>
+                  {activeVehicle.specs.map((spec, idx) => (
+                    <span key={idx}>— {spec}</span>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleChooseActiveVehicle}
+                  className={styles.btnLight}
                 >
-                  <div className={styles.vehicleMedia}>
-                    <img src={veh.image} alt={veh.name} loading="lazy" />
-                  </div>
-                  <div className={styles.vehicleBody}>
-                    <span className={styles.vehicleCat}>{veh.category}</span>
-                    <h3 className={styles.vehicleName}>{veh.name}</h3>
-                    <p className={styles.vehicleDesc}>{veh.desc}</p>
-                    <div className={styles.vehicleSpecs}>
-                      {veh.specs.map((spec, i) => (
-                        <span key={i}>· {spec}</span>
-                      ))}
+                  {selectedVehicle === activeVehicle.id
+                    ? 'Sélectionné · Demander le tarif'
+                    : 'Choisir ce véhicule'}
+                  <ArrowRight size={14} />
+                </button>
+              </div>
+            </div>
+
+            {/* Clean Architectural Index */}
+            <div className={styles.vehicleIndex}>
+              {FLEET_CHOICES.map((veh, idx) => {
+                const isActive = idx === activeVehicleIdx;
+                return (
+                  <button
+                    key={veh.id}
+                    type="button"
+                    className={`${styles.vehicleIndexBtn} ${isActive ? styles.vehicleIndexBtnActive : ''}`}
+                    onClick={() => {
+                      setActiveVehicleIdx(idx);
+                      setSelectedVehicle(veh.id);
+                    }}
+                  >
+                    <div className={styles.indexLeft}>
+                      <span className={styles.indexNum}>{veh.num}</span>
+                      <div>
+                        <span className={styles.indexName}>{veh.name}</span>
+                        <span className={styles.indexCat}>{veh.category}</span>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      className={styles.vehicleSelectBtn}
-                      onClick={() => handleSelectVehicle(veh.id)}
-                    >
-                      {isSelected ? 'Sélectionné pour le devis' : 'Choisir ce véhicule'}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+                    <ArrowRight size={15} opacity={isActive ? 1 : 0.35} />
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <p className={styles.fleetFootnote}>
-            <strong>Flexibilité de flotte incluse :</strong> vous avez besoin d’un Mercedes Classe V
-            pour un déplacement avec votre comité de direction ou d’un Range Rover pour un départ en
+          <p className={styles.fleetNote}>
+            <strong>Flexibilité de flotte incluse :</strong> besoin d’un Mercedes Classe V pour un
+            déplacement avec votre comité de direction ou d’un Range Rover pour un départ en
             week-end ? Nous basculons ponctuellement votre chauffeur sur le véhicule adapté sur simple
-            demande de votre assistante. Un autre modèle spécifique peut également être sourcé sur
-            contrat annuel.
+            demande de votre assistante. Tout autre modèle spécifique peut être sourcé sur contrat
+            annuel.
           </p>
         </div>
       </section>
 
-      {/* ── 4. PRESTATIONS SUPPLÉMENTAIRES ── */}
-      <section className={styles.section} id="prestations-dirigeants">
+      {/* ── 4. PRESTATIONS SUPPLÉMENTAIRES (IVOIRE · INDEX ÉDITORIAL) ── */}
+      <section className={styles.sectionIvory} id="prestations-dirigeants">
         <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionTag}>03 · Prestations supplémentaires</span>
-            <h2 className={styles.sectionTitle}>
-              Pensé pour le dirigeant, facilité pour son assistante.
-            </h2>
-            <p className={styles.sectionDesc}>
-              Un chauffeur dédié n’est pas seulement un conducteur : c’est un prolongement fiable de
-              votre organisation quotidienne, capable d’absorber les imprévus d’un emploi du temps
-              mouvementé.
-            </p>
-          </div>
+          <div className={styles.editorialSplit}>
+            <div className={styles.editorialSticky}>
+              <span className={styles.tagIvory}>
+                <span className={styles.hairlineGold} />
+                03 · Prestations supplémentaires
+              </span>
+              <h2 className={styles.titleIvory}>
+                Pensé pour le dirigeant, facilité pour son assistante.
+              </h2>
+              <p className={styles.descIvory} style={{ marginTop: '1.25rem' }}>
+                Un chauffeur dédié n’est pas seulement un conducteur : c’est un prolongement fiable
+                de votre organisation quotidienne, capable d’absorber les imprévus d’un agenda
+                exigeant.
+              </p>
+              <blockquote className={styles.editorialQuote}>
+                « Ne plus jamais vérifier si la voiture est en bas, si l’horaire a bougé ou si
+                l’itinéraire a été anticipé. »
+              </blockquote>
+            </div>
 
-          <div className={styles.servicesGrid}>
-            {EXECUTIVE_SERVICES.map((srv) => (
-              <div key={srv.num} className={styles.serviceCell}>
-                <span className={styles.serviceNum}>{srv.num}</span>
-                <h3 className={styles.serviceTitle}>{srv.title}</h3>
-                <p className={styles.serviceDesc}>{srv.desc}</p>
-              </div>
-            ))}
+            <div className={styles.servicesList}>
+              {EXECUTIVE_SERVICES.map((srv) => (
+                <div key={srv.num} className={styles.serviceRow}>
+                  <span className={styles.serviceNum}>{srv.num}</span>
+                  <div>
+                    <h3 className={styles.serviceTitle}>{srv.title}</h3>
+                    <p className={styles.serviceDesc}>{srv.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── 5. SÉCURITÉ & CONFIDENTIALITÉ ── */}
-      <section className={styles.sectionAlt} id="securite-confidentialite">
+      {/* ── 5. SÉCURITÉ & CONFIDENTIALITÉ (OBSIDIENNE) ── */}
+      <section className={styles.sectionDark} id="securite-confidentialite">
         <div className={styles.container}>
-          <div className={styles.securityLayout}>
+          <div className={styles.securityGrid}>
             <div>
-              <span className={styles.sectionTag}>04 · Sécurité & Confidentialité</span>
-              <h2 className={styles.sectionTitle}>
+              <span className={styles.tagDark}>
+                <span className={styles.hairlineGold} />
+                04 · Sécurité & Confidentialité
+              </span>
+              <h2 className={styles.titleDark}>
                 Discrétion absolue et protection rapprochée à la demande.
               </h2>
-              <p className={styles.sectionDesc}>
-                Vos conversations téléphoniques, vos adresses personnelles et vos déplacements
-                stratégiques exigent une confidentialité sans faille.
-              </p>
 
-              <div className={styles.securityPoints}>
-                <div className={styles.securityPoint}>
+              <div className={styles.securityList}>
+                <div className={styles.securityItem}>
                   <h3>Accord de confidentialité (NDA) systématique</h3>
                   <p>
                     La Maison SELY ainsi que votre chauffeur titulaire et son binôme signent un
                     engagement strict de confidentialité avant toute première prise en charge.
                   </p>
                 </div>
-                <div className={styles.securityPoint}>
+                <div className={styles.securityItem}>
                   <h3>Conduite défensive & vigilance discrète</h3>
                   <p>
                     Chauffeurs sélectionnés pour leur sang-froid, leur maîtrise des itinéraires de
@@ -497,7 +581,7 @@ export default function DedicatedChauffeurPage() {
                     sièges sociaux.
                   </p>
                 </div>
-                <div className={styles.securityPoint}>
+                <div className={styles.securityItem}>
                   <h3>Intégration transparente d’un dispositif de sécurité</h3>
                   <p>
                     Lors d’assemblées générales, de déplacements sensibles ou de séjours en famille,
@@ -508,57 +592,62 @@ export default function DedicatedChauffeurPage() {
               </div>
             </div>
 
-            <div className={styles.securityCard}>
-              <div className={styles.cnapsHeader}>
-                <Shield size={16} />
-                <span>Département Sécurité Privée · Agrément CNAPS</span>
+            <div className={styles.cnapsOuterFrame}>
+              <div className={styles.cnapsInnerFrame}>
+                <div className={styles.cnapsBadgeLine}>
+                  <Shield size={15} />
+                  <span>Sécurité Privée · Agrément CNAPS</span>
+                </div>
+                <h3 className={styles.cnapsTitle}>
+                  Dirigeant agréé CNAPS & Agents de Protection Rapprochée
+                </h3>
+                <p className={styles.cnapsBody}>
+                  Le dirigeant de SELY Privé est titulaire de l’agrément CNAPS (Conseil National des
+                  Activités Privées de Sécurité). Nous vous accompagnons directement, en toute
+                  légalité et discrétion, pour vos besoins de protection rapprochée (APR), de
+                  chauffeurs de sécurité, de repérage d’itinéraires ou de sécurisation de vos
+                  déplacements sensibles.
+                </p>
+                <Link to={getCityPath('/securite-privee')} className={styles.btnGhostLine}>
+                  Consulter le département Sécurité Privée
+                  <ArrowRight size={14} />
+                </Link>
               </div>
-              <h3 className={styles.securityCardTitle}>
-                Dirigeant agréé CNAPS & Agents de Protection Rapprochée
-              </h3>
-              <p className={styles.securityCardText}>
-                Le dirigeant de SELY Privé est titulaire de l’agrément CNAPS (Conseil National des
-                Activités Privées de Sécurité). Nous pouvons ainsi vous accompagner directement, en
-                toute légalité et confidentialité, dans vos besoins de protection rapprochée (APR),
-                de chauffeurs de sécurité, de repérage d’itinéraires ou de sécurisation de vos
-                événements et déplacements sensibles.
-              </p>
-              <Link to={getCityPath('/securite-privee')} className={styles.securityLink}>
-                Découvrir notre département Sécurité Privée
-                <ArrowRight size={14} />
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 6. CONTACT & DEMANDE DE PROPOSITION ── */}
-      <section className={styles.section} id="demande-chauffeur-dedie">
+      {/* ── 6. CONTACT & PROPOSITION CONFIDENTIELLE (IVOIRE) ── */}
+      <section className={styles.sectionIvory} id="demande-chauffeur-dedie">
         <div className={styles.container}>
           <div className={styles.contactGrid}>
             <div>
-              <span className={styles.sectionTag}>Étude personnalisée</span>
-              <h2 className={styles.sectionTitle}>
+              <span className={styles.tagIvory}>
+                <span className={styles.hairlineGold} />
+                Étude personnalisée
+              </span>
+              <h2 className={styles.titleIvory}>
                 Recevoir une proposition mensuelle sous 24 heures.
               </h2>
-              <p className={styles.sectionDesc}>
-                Que vous soyez dirigeant ou assistante de direction, échangez directement avec notre
-                direction pour définir l’amplitude, le véhicule et les modalités d’essai. Un
-                entretien de présentation avec le chauffeur titulaire peut être organisé avant le
-                démarrage.
+              <p className={styles.descIvory} style={{ marginTop: '1.25rem' }}>
+                Dirigeant ou assistante de direction : échangez directement avec notre direction
+                pour définir l’amplitude, le véhicule et les modalités de démarrage. Un entretien de
+                présentation avec le chauffeur titulaire peut être organisé avant le début du
+                contrat.
               </p>
 
-              <div className={styles.directChannels}>
+              <div className={styles.directLines}>
                 <a
                   href="tel:+33184805676"
                   onClick={trackPhoneCall}
-                  className={styles.channelLink}
+                  className={styles.directLineItem}
                 >
-                  <div className={styles.channelMeta}>
-                    <span className={styles.channelLabel}>Ligne Direction · 7j/7</span>
-                    <span className={styles.channelValue}>01 84 80 56 76</span>
+                  <div>
+                    <span className={styles.directLabel}>Ligne Direction · 7j/7</span>
+                    <span className={styles.directNumber}>01 84 80 56 76</span>
                   </div>
-                  <Phone size={18} color="#c5a059" />
+                  <Phone size={18} color="#937336" />
                 </a>
 
                 <a
@@ -566,32 +655,33 @@ export default function DedicatedChauffeurPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={trackWhatsAppClick}
-                  className={styles.channelLink}
+                  className={styles.directLineItem}
                 >
-                  <div className={styles.channelMeta}>
-                    <span className={styles.channelLabel}>WhatsApp Direct · Réponse rapide</span>
-                    <span className={styles.channelValue}>06 05 82 74 97</span>
+                  <div>
+                    <span className={styles.directLabel}>WhatsApp Direct · Réponse rapide</span>
+                    <span className={styles.directNumber}>06 05 82 74 97</span>
                   </div>
-                  <MessageSquare size={18} color="#c5a059" />
+                  <MessageSquare size={18} color="#937336" />
                 </a>
               </div>
             </div>
 
-            <div className={styles.formBox}>
+            <div className={styles.formSheet}>
               {submitted ? (
-                <div className={styles.successBox}>
+                <div className={styles.successSheet}>
                   <h3>Votre demande est bien transmise.</h3>
                   <p>
-                    Notre direction prend connaissance de vos critères ({selectedVehicle} ·{' '}
-                    {selectedPlan}) et revient vers vous dans les plus brefs délais avec une
-                    proposition mensuelle détaillée et confidentielle.
+                    Notre direction étudie vos critères ({selectedVehicle} · {selectedPlan}) et
+                    revient vers vous très rapidement avec une proposition mensuelle détaillée et
+                    confidentielle.
                   </p>
                   <a
                     href={`https://wa.me/33605827497?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={trackWhatsAppClick}
-                    className={styles.primaryCta}
+                    className={styles.submitBtnDark}
+                    style={{ textDecoration: 'none' }}
                   >
                     Échanger directement sur WhatsApp
                   </a>
@@ -599,7 +689,7 @@ export default function DedicatedChauffeurPage() {
               ) : (
                 <form onSubmit={handleSubmit}>
                   <div className={styles.formRow}>
-                    <div className={styles.fieldGroup}>
+                    <div className={styles.field}>
                       <label htmlFor="dedie-role">Vous êtes</label>
                       <select
                         id="dedie-role"
@@ -616,7 +706,7 @@ export default function DedicatedChauffeurPage() {
                       </select>
                     </div>
 
-                    <div className={styles.fieldGroup}>
+                    <div className={styles.field}>
                       <label htmlFor="dedie-company">Entreprise / Cabinet</label>
                       <input
                         id="dedie-company"
@@ -630,7 +720,7 @@ export default function DedicatedChauffeurPage() {
                   </div>
 
                   <div className={styles.formRow}>
-                    <div className={styles.fieldGroup}>
+                    <div className={styles.field}>
                       <label htmlFor="dedie-name">Nom & Prénom *</label>
                       <input
                         id="dedie-name"
@@ -643,7 +733,7 @@ export default function DedicatedChauffeurPage() {
                       />
                     </div>
 
-                    <div className={styles.fieldGroup}>
+                    <div className={styles.field}>
                       <label htmlFor="dedie-phone">Téléphone *</label>
                       <input
                         id="dedie-phone"
@@ -657,7 +747,7 @@ export default function DedicatedChauffeurPage() {
                     </div>
                   </div>
 
-                  <div className={styles.fieldGroup}>
+                  <div className={styles.field}>
                     <label htmlFor="dedie-email">Email professionnel *</label>
                     <input
                       id="dedie-email"
@@ -671,18 +761,18 @@ export default function DedicatedChauffeurPage() {
                   </div>
 
                   <div className={styles.formRow}>
-                    <div className={styles.fieldGroup}>
+                    <div className={styles.field}>
                       <label htmlFor="dedie-plan">Formule mensuelle</label>
                       <select
                         id="dedie-plan"
                         value={selectedPlan}
                         onChange={(e) => setSelectedPlan(e.target.value)}
                       >
-                        <option value="Semaine Affaires (5j/7 · Lun–Ven)">
-                          Semaine Affaires (5j/7 · Lun–Ven)
+                        <option value="Semaine Affaires (5j/7)">
+                          Semaine Affaires (5j/7)
                         </option>
                         <option value="Direction Intégrale (6j/7 ou 7j/7)">
-                          Direction Intégrale (6j/7 ou 7j/7)
+                          Direction Intégrale (6j–7j/7)
                         </option>
                         <option value="Sur-Mesure & Family Office">
                           Sur-Mesure & Family Office
@@ -690,12 +780,16 @@ export default function DedicatedChauffeurPage() {
                       </select>
                     </div>
 
-                    <div className={styles.fieldGroup}>
+                    <div className={styles.field}>
                       <label htmlFor="dedie-vehicle">Véhicule souhaité</label>
                       <select
                         id="dedie-vehicle"
                         value={selectedVehicle}
-                        onChange={(e) => setSelectedVehicle(e.target.value)}
+                        onChange={(e) => {
+                          setSelectedVehicle(e.target.value);
+                          const foundIdx = FLEET_CHOICES.findIndex((f) => f.id === e.target.value);
+                          if (foundIdx >= 0) setActiveVehicleIdx(foundIdx);
+                        }}
                       >
                         {FLEET_CHOICES.map((v) => (
                           <option key={v.id} value={v.id}>
@@ -707,7 +801,7 @@ export default function DedicatedChauffeurPage() {
                     </div>
                   </div>
 
-                  <div className={styles.fieldGroup}>
+                  <div className={styles.field}>
                     <label htmlFor="dedie-security">Option Sécurité Privée (CNAPS)</label>
                     <select
                       id="dedie-security"
@@ -727,7 +821,7 @@ export default function DedicatedChauffeurPage() {
                     </select>
                   </div>
 
-                  <div className={styles.fieldGroup}>
+                  <div className={styles.field}>
                     <label htmlFor="dedie-notes">
                       Précisions (horaires habituels, date de démarrage, besoins particuliers)
                     </label>
@@ -740,7 +834,7 @@ export default function DedicatedChauffeurPage() {
                     />
                   </div>
 
-                  <button type="submit" className={styles.submitBtn} disabled={submitting}>
+                  <button type="submit" className={styles.submitBtnDark} disabled={submitting}>
                     {submitting ? (
                       <>
                         <Loader2 size={16} />
@@ -749,11 +843,11 @@ export default function DedicatedChauffeurPage() {
                     ) : (
                       <>
                         Recevoir notre proposition confidentielle
-                        <ArrowRight size={15} />
+                        <ArrowRight size={14} />
                       </>
                     )}
                   </button>
-                  <p className={styles.formNote}>
+                  <p className={styles.formFootnote}>
                     Réponse confidentielle et sans engagement par la Direction SELY Privé.
                   </p>
                 </form>
