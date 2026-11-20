@@ -8,6 +8,8 @@ import {
   Loader2
 } from 'lucide-react';
 import { useCity } from '../hooks/useCity';
+import { getFormAccessKey } from '../lib/formRouting';
+import { notificationEmailService } from '../services/notificationEmailService';
 import {
   trackPhoneCall,
   trackWhatsAppClick,
@@ -121,6 +123,15 @@ const FLEET_CHOICES = [
     desc: 'Silence absolu et zéro émission locale, en parfaite cohérence avec les engagements RSE et la politique carbone de votre entreprise.',
     image: '/bmw-i5-main.jpg',
     specs: ['3 passagers', '100 % Électrique', 'Conforme charte ESG']
+  },
+  {
+    num: '07',
+    id: 'Autres voitures au choix du dirigeant',
+    category: 'Sourcing & Commande Sur-Mesure',
+    name: 'Autres voitures au choix',
+    desc: 'Berline de marque française, motorisation hybride ou électrique imposée par la politique flotte de votre groupe, ou modèle spécifique souhaité par le dirigeant : nous sourçons et mettons à votre disposition le véhicule exact de votre choix dans le cadre de votre contrat mensuel.',
+    image: '/experience_chauffeur_no_watch.png',
+    specs: ['Marques françaises & européennes', 'Politique flotte groupe / RSE', 'Sourcing dédié sur contrat']
   }
 ];
 
@@ -170,6 +181,7 @@ export default function DedicatedChauffeurPage() {
     company: '',
     phone: '',
     email: '',
+    customVehicle: '',
     securityOption: 'À étudier selon les déplacements',
     notes: ''
   });
@@ -207,27 +219,31 @@ export default function DedicatedChauffeurPage() {
     e.preventDefault();
     setSubmitting(true);
     try {
+      const vehicleSummary =
+        selectedVehicle === 'Autres voitures au choix du dirigeant' && formData.customVehicle.trim()
+          ? `${selectedVehicle} — ${formData.customVehicle.trim()}`
+          : selectedVehicle;
+
       const payload = {
-        access_key: '62ebf81d-e490-449e-b2d4-bb3583ca86e0',
+        access_key: getFormAccessKey(),
         subject: `Chauffeur Dédié Dirigeant [${currentCity || 'Paris'}] — ${formData.company || formData.name}`,
-        from_name: formData.name || 'Demande Chauffeur Dédié',
-        Fonction: formData.role,
-        Nom: formData.name,
-        Entreprise: formData.company || 'Non précisée',
-        Telephone: formData.phone,
-        Email: formData.email,
-        Formule_Mensuelle: selectedPlan,
-        Vehicule_Souhaite: selectedVehicle,
-        Option_Securite_CNAPS: formData.securityOption,
-        Precisions: formData.notes || '—',
-        Source: 'Page Chauffeur Dédié Dirigeants'
+        from_name: `${formData.name || 'Demande Chauffeur Dédié'} (SELY Privé)`,
+        replyto: formData.email,
+        'Fonction': formData.role,
+        'Nom & Prénom': formData.name,
+        'Entreprise / Cabinet': formData.company || 'Non précisée',
+        'Téléphone': formData.phone,
+        'Email professionnel': formData.email,
+        'Formule mensuelle': selectedPlan,
+        'Véhicule souhaité': vehicleSummary,
+        'Option Sécurité Privée (CNAPS)': formData.securityOption,
+        'Précisions': formData.notes || '—',
+        'Date de la demande': new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
+        'Destinataire': 'direction@sely.pro',
+        'Source': 'Page Chauffeur Dédié Dirigeants'
       };
 
-      await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      await notificationEmailService.send(payload);
 
       trackQuoteConversion({ ref: `DEDIE-${Date.now().toString().slice(-6)}` });
       setSubmitted(true);
@@ -574,6 +590,15 @@ export default function DedicatedChauffeurPage() {
                   </p>
                 </div>
                 <div className={styles.securityItem}>
+                  <h3>Sous-traitance déclarée, chauffeur préalablement autorisé</h3>
+                  <p>
+                    Transparence totale : chaque chauffeur affecté à votre direction est déclaré et
+                    préalablement autorisé par vos soins. En cas de relève ou de recours ponctuel à
+                    un partenaire, la sous-traitance est systématiquement déclarée et le chauffeur
+                    validé en amont.
+                  </p>
+                </div>
+                <div className={styles.securityItem}>
                   <h3>Conduite défensive & vigilance discrète</h3>
                   <p>
                     Chauffeurs sélectionnés pour leur sang-froid, leur maîtrise des itinéraires de
@@ -796,10 +821,25 @@ export default function DedicatedChauffeurPage() {
                             {v.name}
                           </option>
                         ))}
-                        <option value="Autre modèle sur demande">Autre modèle sur demande</option>
                       </select>
                     </div>
                   </div>
+
+                  {selectedVehicle === 'Autres voitures au choix du dirigeant' && (
+                    <div className={styles.field}>
+                      <label htmlFor="dedie-custom-vehicle">
+                        Marque ou modèle souhaité par le dirigeant
+                      </label>
+                      <input
+                        id="dedie-custom-vehicle"
+                        type="text"
+                        name="customVehicle"
+                        placeholder="Ex. Berline de marque française, motorisation hybride ou électrique..."
+                        value={formData.customVehicle}
+                        onChange={handleChange}
+                      />
+                    </div>
+                  )}
 
                   <div className={styles.field}>
                     <label htmlFor="dedie-security">Option Sécurité Privée (CNAPS)</label>

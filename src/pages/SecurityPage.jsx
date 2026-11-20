@@ -9,6 +9,8 @@ import {
   Check
 } from 'lucide-react';
 import { useCity } from '../hooks/useCity';
+import { getFormAccessKey } from '../lib/formRouting';
+import { notificationEmailService } from '../services/notificationEmailService';
 import styles from './SecurityPage.module.css';
 
 export default function SecurityPage() {
@@ -37,23 +39,22 @@ export default function SecurityPage() {
     setSubmitting(true);
     try {
       const payload = {
-        access_key: '62ebf81d-e490-449e-b2d4-bb3583ca86e0',
+        access_key: getFormAccessKey(),
         subject: `🛡️ Demande Sécurité Privée & CNAPS [${currentCity || 'Paris'}] - ${formData.name}`,
         from_name: formData.name || 'Demande Sécurité',
+        replyto: formData.email,
         Nom: formData.name,
         Telephone: formData.phone,
         Email: formData.email,
         Prestation: formData.serviceType,
         Duree: formData.duration,
         Details: formData.notes || '—',
+        'Date de la demande': new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
+        'Destinataire': 'direction@sely.pro',
         Source: 'Page Sécurité Privée SELY'
       };
 
-      await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      await notificationEmailService.send(payload);
       setSubmitted(true);
     } catch (err) {
       console.error(err);
