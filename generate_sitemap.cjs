@@ -56,6 +56,18 @@ let xml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>${BASE_URL}/paris/securite-privee</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${BASE_URL}/paris/chauffeur-dedie</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>${BASE_URL}/paris/contact</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>

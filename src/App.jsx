@@ -39,6 +39,7 @@ function App() {
         <Route path="/reserver" element={<Navigate to="/paris/reserver" replace />} />
         <Route path="/securite-privee" element={<Navigate to="/paris/securite-privee" replace />} />
         <Route path="/protection-rapprochee" element={<Navigate to="/paris/securite-privee" replace />} />
+        <Route path="/chauffeur-dedie" element={<Navigate to="/paris/chauffeur-dedie" replace />} />
 
         {/* Le Journal SEO Hub & Article Routes */}
         <Route path="/journal" element={<JournalLayout><JournalHubPage /></JournalLayout>} />

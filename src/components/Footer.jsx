@@ -26,6 +26,7 @@ export default function Footer() {
               <li><Link to={getCityPath('/vehicules')}>{t('nav.fleet')}</Link></li>
               <li><Link to={getCityPath('/excellence')}>{t('nav.excellence')}</Link></li>
               <li><Link to={getCityPath('/securite-privee')}>{t('nav.security', 'Sécurité Privée')}</Link></li>
+              <li><Link to={getCityPath('/chauffeur-dedie')}>{t('nav.dedicated_chauffeur', 'Chauffeur dédié')}</Link></li>
               <li><Link to={getCityPath('/contact')}>{t('nav.contact')}</Link></li>
             </ul>
           </div>

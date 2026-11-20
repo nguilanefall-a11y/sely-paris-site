@@ -1,0 +1,877 @@
+/* ── SELY PRIVÉ · CHAUFFEUR DÉDIÉ DIRIGEANTS ── */
+/* Architecture épurée, quiet luxury, lignes fines et typographie éditoriale */
+
+.page {
+  position: relative;
+  background: #050507;
+  color: #ededed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── 1. Hero Section ── */
+.heroSection {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  padding: 9.5rem 2rem 5.5rem;
+  background-color: #050507;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.heroBackdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(35%) contrast(1.1) brightness(0.65);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 7, 0.45) 0%, rgba(5, 5, 7, 0.88) 72%, #050507 100%);
+  z-index: 2;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #c5a059;
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.32);
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 1.75rem;
+}
+
+.heroTitleItalic {
+  font-style: italic;
+  font-weight: 300;
+  color: #dfb86e;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.heroSubtitle {
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.8;
+  color: #a1a1aa;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  font-weight: 300;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 2.2rem;
+  background: #ffffff;
+  color: #050507;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #ffffff;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.primaryCta:hover {
+  background: transparent;
+  color: #ffffff;
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 2rem;
+  background: transparent;
+  color: #ededed;
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.25s ease;
+}
+
+.secondaryCta:hover {
+  border-color: #c5a059;
+  color: #dfb86e;
+}
+
+.heroKeyFacts {
+  margin-top: 4.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.keyFactItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.keyFactLabel {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c5a059;
+}
+
+.keyFactValue {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+/* ── Shared Section Headers ── */
+.section {
+  padding: 6.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sectionAlt {
+  padding: 6.5rem 0;
+  background: #08080b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sectionHeader {
+  max-width: 720px;
+  margin-bottom: 4rem;
+}
+
+.sectionTag {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #c5a059;
+  margin-bottom: 1rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: #ffffff;
+  margin: 0 0 1.15rem;
+}
+
+.sectionDesc {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #9ca3af;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* ── 2. Section Tarif Mensuel & Formules ── */
+.plansGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.planCard {
+  padding: 2.75rem 2.25rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  background: #050507;
+  transition: background-color 0.25s ease;
+}
+
+.planCardFeatured {
+  background: #0b0b0f;
+  position: relative;
+}
+
+.planCardFeatured::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #c5a059;
+}
+
+.planIndex {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c5a059;
+  margin-bottom: 1rem;
+}
+
+.planName {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+}
+
+.planRhythm {
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  margin: 0 0 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.planPriceBlock {
+  margin-bottom: 1.75rem;
+}
+
+.planPriceLabel {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #71717a;
+  margin-bottom: 0.35rem;
+}
+
+.planPriceValue {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: #dfb86e;
+  font-weight: 400;
+}
+
+.planList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.planList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #d4d4d8;
+  font-weight: 300;
+}
+
+.planCheck {
+  color: #c5a059;
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+}
+
+.planBtn {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+}
+
+.planBtn:hover {
+  background: #ffffff;
+  color: #050507;
+  border-color: #ffffff;
+}
+
+.planCardFeatured .planBtn {
+  background: #ffffff;
+  color: #050507;
+  border-color: #ffffff;
+}
+
+.planCardFeatured .planBtn:hover {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Comparison strip vs salaried driver */
+.comparisonBox {
+  margin-top: 3.5rem;
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.015);
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.comparisonTitle {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 0.75rem;
+}
+
+.comparisonSub {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #9ca3af;
+  margin: 0;
+  font-weight: 300;
+}
+
+.comparisonPoints {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 2rem;
+}
+
+.comparisonItem {
+  padding-left: 1rem;
+  border-left: 1px solid rgba(197, 160, 89, 0.45);
+}
+
+.comparisonItem strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.comparisonItem span {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #a1a1aa;
+  font-weight: 300;
+}
+
+/* ── 3. Section Véhicule au choix ── */
+.fleetGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.vehicleCard {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #050507;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease;
+}
+
+.vehicleCard:hover {
+  border-color: rgba(197, 160, 89, 0.45);
+}
+
+.vehicleCardSelected {
+  border-color: #c5a059;
+}
+
+.vehicleMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0d0d11;
+}
+
+.vehicleMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.vehicleCard:hover .vehicleMedia img {
+  transform: scale(1.03);
+}
+
+.vehicleBody {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.vehicleCat {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c5a059;
+  margin-bottom: 0.5rem;
+}
+
+.vehicleName {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 0.7rem;
+}
+
+.vehicleDesc {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #a1a1aa;
+  margin: 0 0 1.4rem;
+  font-weight: 300;
+  flex: 1;
+}
+
+.vehicleSpecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  margin-bottom: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.78rem;
+  color: #d4d4d8;
+}
+
+.vehicleSelectBtn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ededed;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vehicleSelectBtn:hover,
+.vehicleCardSelected .vehicleSelectBtn {
+  background: #c5a059;
+  border-color: #c5a059;
+  color: #050507;
+  font-weight: 600;
+}
+
+.fleetFootnote {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.88rem;
+  color: #a1a1aa;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.fleetFootnote strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ── 4. Section Prestations Supplémentaires (Dirigeants & Assistantes) ── */
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.serviceCell {
+  padding: 2.5rem 2.2rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.serviceNum {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: #c5a059;
+  margin-bottom: 1.15rem;
+  display: block;
+}
+
+.serviceTitle {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 0.85rem;
+  line-height: 1.25;
+}
+
+.serviceDesc {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* ── 5. Section Sécurité & Confidentialité ── */
+.securityLayout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.securityPoints {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.securityPoint {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.securityPoint:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.securityPoint h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 0.45rem;
+}
+
+.securityPoint p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin: 0;
+  font-weight: 300;
+}
+
+.securityCard {
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  background: #08080c;
+  padding: 2.75rem;
+}
+
+.cnapsHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #c5a059;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.securityCardTitle {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+.securityCardText {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #b4b4bd;
+  margin: 0 0 2rem;
+  font-weight: 300;
+}
+
+.securityLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #dfb86e;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(223, 184, 110, 0.45);
+  padding-bottom: 0.3rem;
+  transition: all 0.2s ease;
+}
+
+.securityLink:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* ── 6. Formulaire & Contact Direction ── */
+.contactGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.directChannels {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.channelLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.channelLink:hover {
+  border-color: #c5a059;
+  background: rgba(197, 160, 89, 0.05);
+}
+
+.channelMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.channelLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c5a059;
+}
+
+.channelValue {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.formBox {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #08080b;
+  padding: 2.75rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+}
+
+.fieldGroup label {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.fieldGroup input,
+.fieldGroup select,
+.fieldGroup textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #050507;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.fieldGroup input:focus,
+.fieldGroup select:focus,
+.fieldGroup textarea:focus {
+  outline: none;
+  border-color: #c5a059;
+}
+
+.fieldGroup textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 1.05rem 1.5rem;
+  background: #ffffff;
+  color: #050507;
+  border: 1px solid #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  transition: all 0.25s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: transparent;
+  color: #ffffff;
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.formNote {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: #71717a;
+  text-align: center;
+}
+
+.successBox {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.successBox h3 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 0.85rem;
+}
+
+.successBox p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin: 0 0 1.75rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .heroKeyFacts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plansGrid,
+  .fleetGrid,
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .comparisonBox,
+  .securityLayout,
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .heroSection {
+    padding: 7.5rem 1.25rem 4rem;
+    min-height: auto;
+  }
+
+  .section,
+  .sectionAlt {
+    padding: 4.25rem 0;
+  }
+
+  .heroKeyFacts,
+  .plansGrid,
+  .fleetGrid,
+  .servicesGrid,
+  .comparisonPoints,
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .planCard,
+  .serviceCell,
+  .securityCard,
+  .formBox,
+  .comparisonBox {
+    padding: 1.75rem 1.35rem;
+  }
+}

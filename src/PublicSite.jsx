@@ -20,6 +20,7 @@ import JournalHubPage from './pages/JournalHubPage';
 import JournalArticlePage from './pages/JournalArticlePage';
 import VoyagesPage from './pages/VoyagesPage';
 import SecurityPage from './pages/SecurityPage';
+import DedicatedChauffeurPage from './pages/DedicatedChauffeurPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -63,6 +64,7 @@ function PublicSite() {
             <Route path="/compte" element={<VoyagesPage defaultView="account" />} />
             <Route path="/demande-specifique" element={<SpecialRequestPage />} />
             <Route path="/securite-privee" element={<SecurityPage />} />
+            <Route path="/chauffeur-dedie" element={<DedicatedChauffeurPage />} />
             <Route path="/reservation-succes" element={<ReservationSuccessPage />} />
             <Route path="/confirmation-devis" element={<ReservationSuccessPage />} />
             <Route path="/devis-confirme" element={<ReservationSuccessPage />} />
