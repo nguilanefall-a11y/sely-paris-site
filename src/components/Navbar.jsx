@@ -63,7 +63,7 @@ export default function Navbar({ isHome }) {
             </div>
           </div>
         ) : (
-          <>
+          <div className={styles.headerInner}>
             <div className={styles.logoContainer}>
               <Link to={getCityPath('/')} className={styles.logoLink}>
                 <span className={styles.logoMark}>S</span>
@@ -73,32 +73,44 @@ export default function Navbar({ isHome }) {
               </Link>
             </div>
 
-            <a href={t('footer.phone_link', t('contact.phone_link', 'tel:+33184805676'))} className={styles.phoneBadge}>
-              <Phone size={14} />
-              <span>{t('footer.phone', t('contact.phone', '+33 1 84 80 56 76'))}</span>
-            </a>
-
-            <nav className={styles.nav}>
+            <nav className={styles.nav} aria-label="Navigation principale">
               {links.map((link) => (
                 <Link key={link.to} to={link.to} className={location.pathname === link.to ? styles.active : ''}>
                   {link.label}
                 </Link>
               ))}
-              <Link to={getCityPath('/reserver')} className={styles.ctaButtonSolid}>{t('nav.book_service', 'Réservez votre service')}</Link>
-              <CitySelector />
-              <LanguageSelector />
             </nav>
 
-            <button
-              type="button"
-              aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-              aria-expanded={mobileMenuOpen}
-              className={styles.mobileMenuToggle}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-          </>
+            <div className={styles.headerActions}>
+              <a
+                href={t('footer.phone_link', t('contact.phone_link', 'tel:+33184805676'))}
+                className={styles.phoneBadge}
+                dir="ltr"
+              >
+                <Phone size={13} />
+                <span>{t('footer.phone', t('contact.phone', '+33 1 84 80 56 76'))}</span>
+              </a>
+
+              <div className={styles.desktopUtilityGroup}>
+                <span className={styles.verticalDivider} aria-hidden="true" />
+                <CitySelector />
+                <LanguageSelector />
+                <Link to={getCityPath('/reserver')} className={styles.ctaButtonSolid}>
+                  {t('nav.book_service', 'Réservez votre service')}
+                </Link>
+              </div>
+
+              <button
+                type="button"
+                aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+                aria-expanded={mobileMenuOpen}
+                className={styles.mobileMenuToggle}
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              >
+                {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+              </button>
+            </div>
+          </div>
         )}
       </header>
 

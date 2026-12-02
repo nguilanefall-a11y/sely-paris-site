@@ -11,7 +11,9 @@
   background: transparent;
   border: 1px solid rgba(0, 0, 0, 0.15);
   color: #0a0a0a;
-  padding: 0.42rem 0.75rem;
+  padding: 0 0.75rem;
+  height: 36px;
+  box-sizing: border-box;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;

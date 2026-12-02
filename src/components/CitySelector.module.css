@@ -10,7 +10,9 @@
   background: transparent;
   border: 1px solid #e0e0e0;
   color: #0a0a0a;
-  padding: 0.45rem 0.85rem;
+  padding: 0 0.85rem;
+  height: 36px;
+  box-sizing: border-box;
   font-size: 0.72rem;
   font-weight: 500;
   font-family: inherit;
