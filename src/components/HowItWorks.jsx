@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useCity } from '../hooks/useCity';
+import { DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import { useTranslation } from 'react-i18next';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -54,7 +55,8 @@ function StepMonolith({ step, index }) {
 }
 
 export default function HowItWorks() {
-  const { t, getCityPath } = useCity();
+  const { city, t, getCityPath } = useCity();
+  const isDubai = city === 'uae';
 
   const sectionRef = useRef(null);
   const imageRef = useRef(null);
@@ -179,18 +181,29 @@ export default function HowItWorks() {
           <p className={styles.subtitle}>
             {t(
               'howItWorks.subtitle',
-              'Trois étapes rigoureuses pour transformer votre déplacement à Paris en une parenthèse de fluidité et de prestige.'
+              isDubai
+                ? 'Trois étapes rigoureuses pour transformer votre déplacement à Dubaï et aux Émirats en une parenthèse de fluidité et de prestige.'
+                : 'Trois étapes rigoureuses pour transformer votre déplacement à Paris en une parenthèse de fluidité et de prestige.'
             )}
           </p>
         </div>
 
         {/* ── Wide Architectural Hero Banner ── */}
         <div className={styles.imageWrapper} ref={imageRef}>
-          <img src="/processus_hero.png" alt="Protocole SELY Chauffeur Privé Paris" loading="lazy" />
+          <img
+            src={isDubai ? DUBAI_PAGE_MEDIA.excellenceHero : '/processus_hero.png'}
+            alt={isDubai ? 'Protocole SELY Chauffeur Privé Dubaï' : 'Protocole SELY Chauffeur Privé Paris'}
+            loading="lazy"
+          />
           <div className={styles.imageOverlay} />
           <div className={styles.imageBadge}>
             <Compass size={13} strokeWidth={1.5} />
-            <span>{t('howItWorks.badge_sub', 'LOGISTIQUE HAUTE PRÉCISION · PARIS')}</span>
+            <span>
+              {t(
+                'howItWorks.badge_sub',
+                isDubai ? 'LOGISTIQUE HAUTE PRÉCISION · DUBAÏ' : 'LOGISTIQUE HAUTE PRÉCISION · PARIS'
+              )}
+            </span>
           </div>
         </div>
 

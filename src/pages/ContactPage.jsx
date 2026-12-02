@@ -27,7 +27,7 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    serviceType: 'Transfert aéroport (CDG / Orly)',
+    serviceType: isDubai ? 'Transfert Aéroport Dubaï (DXB / Al Majlis)' : 'Transfert aéroport (CDG / Orly)',
     notes: ''
   });
   const [submitting, setSubmitting] = useState(false);
@@ -39,7 +39,9 @@ export default function ContactPage() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Bonjour SELY Privé,\n\nJe souhaite réserver un chauffeur privé ou obtenir un devis immédiat à Paris.`
+    isDubai
+      ? `Bonjour SELY Privé,\n\nJe souhaite réserver un chauffeur privé ou obtenir un devis immédiat à Dubaï.`
+      : `Bonjour SELY Privé,\n\nJe souhaite réserver un chauffeur privé ou obtenir un devis immédiat à Paris.`
   );
 
   const handleSubmit = async (e) => {
@@ -171,7 +173,11 @@ export default function ContactPage() {
                 </a>
               </span>
               <span>·</span>
-              <span>Paris & Aéroports CDG, Orly, Le Bourget</span>
+              <span>
+                {isDubai
+                  ? 'Dubaï, Abu Dhabi & Aéroports DXB / DWC'
+                  : 'Paris & Aéroports CDG, Orly, Le Bourget'}
+              </span>
             </div>
           </motion.div>
 
@@ -250,13 +256,26 @@ export default function ContactPage() {
                       onChange={handleInputChange}
                       className={styles.select}
                     >
-                      <option value="Transfert Roissy-CDG">Transfert Paris ↔ Roissy-CDG</option>
-                      <option value="Transfert Orly">Transfert Paris ↔ Orly</option>
-                      <option value="Aviation d’affaires Le Bourget">Aviation d’affaires Le Bourget</option>
-                      <option value="Transfert Gare TGV">Transfert Gare Parisienne</option>
-                      <option value="Mise à disposition à la journée">Mise à disposition (à l'heure / journée)</option>
-                      <option value="Urgence moins de 3 heures">Prise en charge urgente (&lt; 3 heures)</option>
-                      <option value="Autre demande sur-mesure">Autre demande sur-mesure</option>
+                      {isDubai ? (
+                        <>
+                          <option value="Transfert Aéroport Dubaï (DXB / Al Majlis)">Transfert Aéroport Dubaï (DXB / Al Majlis VIP)</option>
+                          <option value="Aviation Privée DWC / Jetex">Aviation Privée DWC Al Maktoum / Jetex</option>
+                          <option value="Transfert Dubaï ↔ Abu Dhabi">Transfert Dubaï ↔ Abu Dhabi</option>
+                          <option value="Mise à disposition à la journée">Mise à disposition Dubaï (à l'heure / journée)</option>
+                          <option value="Urgence moins de 3 heures">Prise en charge urgente (&lt; 3 heures)</option>
+                          <option value="Autre demande sur-mesure">Autre demande sur-mesure</option>
+                        </>
+                      ) : (
+                        <>
+                          <option value="Transfert Roissy-CDG">Transfert Paris ↔ Roissy-CDG</option>
+                          <option value="Transfert Orly">Transfert Paris ↔ Orly</option>
+                          <option value="Aviation d’affaires Le Bourget">Aviation d’affaires Le Bourget</option>
+                          <option value="Transfert Gare TGV">Transfert Gare Parisienne</option>
+                          <option value="Mise à disposition à la journée">Mise à disposition (à l'heure / journée)</option>
+                          <option value="Urgence moins de 3 heures">Prise en charge urgente (&lt; 3 heures)</option>
+                          <option value="Autre demande sur-mesure">Autre demande sur-mesure</option>
+                        </>
+                      )}
                     </select>
                   </div>
 

@@ -139,7 +139,12 @@ export default function About() {
             </div>
 
             <h2 className={styles.title} data-reveal>
-              {t('about.headline', 'L’art de la grande remise à Paris.')}
+              {t(
+                'about.headline',
+                city === 'uae'
+                  ? 'L’art de la grande remise à Dubaï.'
+                  : 'L’art de la grande remise à Paris.'
+              )}
             </h2>
 
             <p className={styles.body} data-reveal>

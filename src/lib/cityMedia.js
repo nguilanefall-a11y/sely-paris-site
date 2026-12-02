@@ -53,19 +53,46 @@ export function getCityVehicleImage(vehicleId, city, fallbackImage) {
   return fallbackImage;
 }
 
+function adaptTextForDubai(str) {
+  if (typeof str !== 'string') return str;
+  return str
+    .replace(/au cœur de Paris/gi, 'au cœur de Dubaï')
+    .replace(/across Paris/gi, 'across Dubai')
+    .replace(/déplacements d'affaires parisiens/gi, 'déplacements d’affaires à Dubaï')
+    .replace(/transferts parisiens/gi, 'transferts à Dubaï')
+    .replace(/Parisian corporate travel/gi, 'Dubai corporate travel')
+    .replace(/the capital/gi, 'Dubai');
+}
+
 /**
- * Applies Dubai-specific image overrides to a vehicle object when city === 'uae'.
- * Keeps cabin interior views intact while ensuring exterior shots reflect Dubai.
+ * Applies Dubai-specific image and copy overrides to a vehicle object when city === 'uae'.
+ * Keeps neutral cabin interior views intact while ensuring exterior shots and text stay 100% Dubai.
  */
 export function localizeVehicleImagesForCity(vehicle, city) {
   if (!vehicle || city !== 'uae') return vehicle;
   const dubaiImg = DUBAI_VEHICLE_IMAGES[vehicle.id];
-  if (!dubaiImg) return vehicle;
+
+  // Filter out interior photos that visibly show the Eiffel Tower / Paris skyline
+  const cleanInterior =
+    vehicle.interiorImage && /eiffel|paris/i.test(vehicle.interiorImage)
+      ? undefined
+      : vehicle.interiorImage;
 
   return {
     ...vehicle,
-    image: dubaiImg,
+    image: dubaiImg || vehicle.image,
     // Hide Paris-background rear exterior shots in Dubai mode so every exterior view stays 100% Dubai
     rearImage: undefined,
+    interiorImage: cleanInterior,
+    subtitle: adaptTextForDubai(vehicle.subtitle),
+    subtitleEn: adaptTextForDubai(vehicle.subtitleEn),
+    desc: adaptTextForDubai(vehicle.desc),
+    descEn: adaptTextForDubai(vehicle.descEn),
+    highlights: Array.isArray(vehicle.highlights)
+      ? vehicle.highlights.map(adaptTextForDubai)
+      : vehicle.highlights,
+    highlightsEn: Array.isArray(vehicle.highlightsEn)
+      ? vehicle.highlightsEn.map(adaptTextForDubai)
+      : vehicle.highlightsEn,
   };
 }

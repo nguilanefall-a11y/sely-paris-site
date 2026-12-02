@@ -978,14 +978,21 @@
       "destination_placeholder": "Emirates Palace Abu Dhabi, DIFC, Palm Jumeirah..."
     },
     "about": {
+      "headline": "L'art de la grande remise à Dubaï.",
       "subtitle": "L'hospitalité royale au cœur des Émirats.",
       "desc_p1": "SELY Privé propose une expérience de transport d'une distinction incomparable aux Émirats Arabes Unis. À Dubaï et Abu Dhabi, nous répondons aux exigences des délégations officielles, investisseurs internationaux et personnalités VIP.",
       "desc_p2": "Chauffeurs formés aux protocoles royaux, climatisation cabine préalablement rafraîchie, rafraîchissements de prestige à bord et connexion instantanée avec l'aviation privée.",
-      "image": "/uae_hero_bg.jpg",
-      "image_alt": "Chauffeur Privé SELY Privé sur le tarmac aviation privée à Dubaï"
+      "image": "/dubai/dubai-about.jpg",
+      "image_alt": "Chauffeur Privé SELY Privé à Dubaï"
+    },
+    "howItWorks": {
+      "subtitle": "Trois étapes rigoureuses pour transformer votre déplacement à Dubaï et aux Émirats en une parenthèse de fluidité et de prestige.",
+      "badge_sub": "LOGISTIQUE HAUTE PRÉCISION · DUBAÏ"
     },
     "services": {
-      "srv1_desc": "Prise en charge VIP sur le tarmac et terminaux dédiés : DXB Al Majlis VIP, Al Maktoum DWC Private Jet et Abu Dhabi VIP Terminal."
+      "srv1_title": "Transferts Aéroports & Aviation Privée",
+      "srv1_desc": "Prise en charge VIP sur le tarmac et terminaux dédiés : DXB Al Majlis VIP, Al Maktoum DWC Private Jet et Abu Dhabi VIP Terminal.",
+      "srv3_desc": "Un véhicule et un chauffeur dédiés pour quelques heures, la journée ou vos événements d'exception à Dubaï et Abu Dhabi."
     },
     "experiences": {
       "e1_image": "/rolls-cullinan-main.jpg",
@@ -1011,6 +1018,13 @@
     },
     "contact": {
       "location": "Dubaï & Abu Dhabi"
+    },
+    "booking": {
+      "zoneValue": "Dubaï, Abu Dhabi & Émirats",
+      "contact_desc": "Notre équipe dédiée aux Émirats organise vos transferts DXB Al Majlis, DWC Jetex et mises à disposition 24h/24 et 7j/7."
+    },
+    "footer": {
+      "slogan": "Service de chauffeur privé de prestige à Dubaï & Émirats"
     },
     "page_excellence": {
       "immersive_image": "/uae_hero_bg.jpg",

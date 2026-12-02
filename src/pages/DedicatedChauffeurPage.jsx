@@ -211,8 +211,10 @@ export default function DedicatedChauffeurPage() {
   const activeVehicle = cityFleetChoices[activeVehicleIdx] || cityFleetChoices[0];
 
   useEffect(() => {
-    document.title = 'Chauffeur Dédié Dirigeant · Forfait Mensuel | SELY Privé Paris';
-  }, []);
+    document.title = isDubai
+      ? 'Chauffeur Dédié Dirigeant à Dubaï · Forfait Mensuel | SELY Privé'
+      : 'Chauffeur Dédié Dirigeant · Forfait Mensuel | SELY Privé Paris';
+  }, [isDubai]);
 
   const scrollToForm = () => {
     const el = document.getElementById('demande-chauffeur-dedie');
@@ -887,7 +889,11 @@ export default function DedicatedChauffeurPage() {
                     <textarea
                       id="dedie-notes"
                       name="notes"
-                      placeholder="Ex. Prise en charge quotidienne Paris 8e / Neuilly vers La Défense, transferts réguliers Le Bourget..."
+                      placeholder={
+                        isDubai
+                          ? 'Ex. Prise en charge quotidienne Palm Jumeirah / Downtown vers DIFC, transferts réguliers DXB Al Majlis & DWC...'
+                          : 'Ex. Prise en charge quotidienne Paris 8e / Neuilly vers La Défense, transferts réguliers Le Bourget...'
+                      }
                       value={formData.notes}
                       onChange={handleChange}
                     />

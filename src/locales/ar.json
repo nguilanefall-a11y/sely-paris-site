@@ -863,14 +863,21 @@
       "destination_placeholder": "Emirates Palace Abu Dhabi, DIFC, Palm Jumeirah..."
     },
     "about": {
-      "subtitle": "Royal hospitality across the Emirates.",
-      "desc_p1": "SELY Privé delivers an incomparable luxury chauffeur experience across the United Arab Emirates. In Dubai and Abu Dhabi, we cater to official delegations, global investors, and VIP figures.",
-      "desc_p2": "Chauffeurs versed in royal protocol, pre-cooled cabin climate, premium refreshments on board, and direct tarmac coordination with private jet terminals.",
-      "image": "/uae_hero_bg.jpg",
-      "image_alt": "SELY Privé Luxury Chauffeur on private aviation tarmac in Dubai"
+      "headline": "فن السائق الخاص الفاخر في دبي.",
+      "subtitle": "ضيافة ملكية في قلب الإمارات.",
+      "desc_p1": "تقدم SELY Privé تجربة تنقل فاخرة لا مثيل لها في الإمارات العربية المتحدة. في دبي وأبوظبي، نلبي متطلبات الوفود الرسمية والمستثمرين الدوليين وكبار الشخصيات.",
+      "desc_p2": "سائقون مدربون على البروتوكول الملكي، مقصورة مبردة مسبقاً، مرطبات فاخرة وتنسيق فوري مع صالات الطيران الخاص.",
+      "image": "/dubai/dubai-about.jpg",
+      "image_alt": "سائق خاص SELY Privé في دبي"
+    },
+    "howItWorks": {
+      "subtitle": "ثلاث خطوات دقيقة لتحويل تنقلك في دبي والإمارات إلى تجربة سلسة وفاخرة.",
+      "badge_sub": "لوجستيات عالية الدقة · دبي"
     },
     "services": {
-      "srv1_desc": "VIP tarmac transfers and dedicated terminal service: DXB Al Majlis VIP, Al Maktoum DWC Private Jet, and Abu Dhabi VIP Terminal."
+      "srv1_title_uae": "توصيل المطارات والطيران الخاص",
+      "srv1_desc": "استقبال كبار الشخصيات في المطار والصالات الخاصة: المجلس VIP في مطار دبي DXB ومطار آل مكتوم DWC للطيران الخاص ومطار أبوظبي.",
+      "srv3_desc_uae": "سيارة وسائق خاص تحت تصرفك لساعات أو ليوم كامل أو لفعالياتك الخاصة في دبي وأبوظبي."
     },
     "experiences": {
       "e1_image": "/rolls-cullinan-main.jpg",
@@ -895,7 +902,14 @@
       "f2_desc": "Sumptuous interiors, massage seating, four-zone climate control, and chilled thermal water on board."
     },
     "contact": {
-      "location": "Dubai & Abu Dhabi"
+      "location": "دبي وأبوظبي"
+    },
+    "booking": {
+      "zoneValue": "دبي، أبوظبي والإمارات",
+      "contact_desc": "فريقنا المخصص في الإمارات ينظم تنقلاتك من مطار دبي والمجلس VIP والطيران الخاص على مدار الساعة 24/7."
+    },
+    "footer": {
+      "slogan": "خدمة سائق خاص فاخرة في دبي والإمارات"
     },
     "page_excellence": {
       "immersive_image": "/uae_hero_bg.jpg",

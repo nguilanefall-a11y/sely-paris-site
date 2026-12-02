@@ -78,7 +78,23 @@ export default function PageLoader() {
             <span className={styles.logoMark}>S</span>
 
             {/* Brand Wordmark */}
-            <span className={styles.brandName}>SELY PARIS</span>
+            <span className={styles.brandName}>
+              {typeof window !== "undefined" && window.location.pathname.startsWith("/uae")
+                ? "SELY DUBAÏ"
+                : typeof window !== "undefined" && window.location.pathname.startsWith("/french-riviera")
+                ? "SELY RIVIERA"
+                : typeof window !== "undefined" && window.location.pathname.startsWith("/london")
+                ? "SELY LONDON"
+                : typeof window !== "undefined" && window.location.pathname.startsWith("/italie")
+                ? "SELY ITALIA"
+                : typeof window !== "undefined" && window.location.pathname.startsWith("/suisse")
+                ? "SELY SUISSE"
+                : typeof window !== "undefined" && window.location.pathname.startsWith("/bordeaux")
+                ? "SELY BORDEAUX"
+                : typeof window !== "undefined" && window.location.pathname.startsWith("/usa")
+                ? "SELY USA"
+                : "SELY PARIS"}
+            </span>
 
             {/* Delicate 1px progress track */}
             <div className={styles.progressTrack}>

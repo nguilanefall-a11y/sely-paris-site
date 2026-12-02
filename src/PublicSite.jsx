@@ -47,6 +47,22 @@ function PublicSite() {
   const isTunnel = location.pathname.includes('/reserver');
   const isVoyages = location.pathname.includes('/voyages') || location.pathname.includes('/compte');
 
+  useEffect(() => {
+    const cityTitles = {
+      paris: 'SELY | Chauffeur Privé Paris & Île-de-France',
+      uae: 'SELY Dubaï | Chauffeur Privé de Prestige à Dubaï & Émirats',
+      'french-riviera': 'SELY Riviera | Chauffeur Privé Côte d’Azur, Cannes & Monaco',
+      london: 'SELY London | Private Chauffeur Service in London',
+      suisse: 'SELY Suisse | Chauffeur Privé Genève, Zurich & Courchevel',
+      italie: 'SELY Italia | Chauffeur Privé Milan, Côme & Rome',
+      bordeaux: 'SELY Bordeaux | Chauffeur Privé & Wine Tours',
+      usa: 'SELY USA | Private Chauffeur Service New York, Miami & LA',
+    };
+    if (!location.pathname.includes('/chauffeur-dedie') && !location.pathname.includes('/journal/')) {
+      document.title = cityTitles[city] || cityTitles.paris;
+    }
+  }, [city, location.pathname]);
+
   return (
     <SmoothScroll>
       <div className="app-container">

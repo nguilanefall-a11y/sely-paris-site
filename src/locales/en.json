@@ -978,14 +978,17 @@
       "destination_placeholder": "Emirates Palace Abu Dhabi, DIFC, Palm Jumeirah..."
     },
     "about": {
+      "headline": "The art of private chauffeuring in Dubai.",
       "subtitle": "Royal hospitality across the Emirates.",
       "desc_p1": "SELY Privé delivers an incomparable luxury chauffeur experience across the United Arab Emirates. In Dubai and Abu Dhabi, we cater to official delegations, global investors, and VIP figures.",
       "desc_p2": "Chauffeurs versed in royal protocol, pre-cooled cabin climate, premium refreshments on board, and direct tarmac coordination with private jet terminals.",
-      "image": "/uae_hero_bg.jpg",
-      "image_alt": "SELY Privé Luxury Chauffeur on private aviation tarmac in Dubai"
+      "image": "/dubai/dubai-about.jpg",
+      "image_alt": "SELY Privé Luxury Chauffeur in Dubai"
     },
     "services": {
-      "srv1_desc": "VIP tarmac transfers and dedicated terminal service: DXB Al Majlis VIP, Al Maktoum DWC Private Jet, and Abu Dhabi VIP Terminal."
+      "srv1_title_uae": "Airport & Private Aviation Transfers",
+      "srv1_desc": "VIP tarmac transfers and dedicated terminal service: DXB Al Majlis VIP, Al Maktoum DWC Private Jet, and Abu Dhabi VIP Terminal.",
+      "srv3_desc_uae": "A dedicated vehicle and chauffeur at your disposal for hours, full days, or exclusive events across Dubai and Abu Dhabi."
     },
     "experiences": {
       "e1_image": "/rolls-cullinan-main.jpg",
@@ -1011,6 +1014,17 @@
     },
     "contact": {
       "location": "Dubai & Abu Dhabi"
+    },
+    "booking": {
+      "zoneValue": "Dubai, Abu Dhabi & UAE",
+      "contact_desc": "Our UAE concierge coordinates your DXB Al Majlis, DWC Private Jet transfers and bespoke chauffeur services 24/7."
+    },
+    "footer": {
+      "slogan": "Bespoke private chauffeur service in Dubai & UAE"
+    },
+    "howItWorks": {
+      "subtitle": "Three meticulous steps to transform your journey in Dubai and the UAE into a seamless executive experience.",
+      "badge_sub": "HIGH-PRECISION LOGISTICS · DUBAI"
     },
     "page_excellence": {
       "immersive_image": "/uae_hero_bg.jpg",

@@ -89,7 +89,9 @@ export default function Services() {
     {
       serviceKey: 'transfer',
       icon: <Plane size={20} strokeWidth={1.5} />,
-      title: t('services.srv1_title', 'Transferts Aéroport & Gare'),
+      title: isDubai
+        ? t('services.srv1_title_uae', 'Transferts Aéroports & Aviation Privée')
+        : t('services.srv1_title', 'Transferts Aéroport & Gare'),
       desc: t('services.srv1_desc', 'Trajets directs et accueil nominatif avec pancarte aux aéroports CDG, Orly, Le Bourget et gares TGV.'),
       tag: t('services.tag1', 'PROTOCOLE AÉROPORTUAIRE'),
       bgImage: isDubai ? DUBAI_PAGE_MEDIA.services.transfer : '/airport_transfer_luxury.png'
@@ -106,7 +108,9 @@ export default function Services() {
       serviceKey: 'hourly',
       icon: <Clock size={20} strokeWidth={1.5} />,
       title: t('services.srv3_title', 'Chauffeur à la journée'),
-      desc: t('services.srv3_desc', 'Un véhicule et un chauffeur dédiés pour quelques heures, la journée ou vos événements parisiens haute couture.'),
+      desc: isDubai
+        ? t('services.srv3_desc_uae', 'Un véhicule et un chauffeur dédiés pour quelques heures, la journée ou vos événements d\'exception à Dubaï et Abu Dhabi.')
+        : t('services.srv3_desc', 'Un véhicule et un chauffeur dédiés pour quelques heures, la journée ou vos événements parisiens haute couture.'),
       tag: t('services.tag3', 'SUR-MESURE & ÉVÉNEMENTS'),
       bgImage: isDubai ? DUBAI_PAGE_MEDIA.services.hourly : '/louvre-chauffeur-hero.jpg'
     },
