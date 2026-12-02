@@ -250,20 +250,22 @@
 
 .spotlightGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  min-height: 560px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 460px;
 }
 
 /* Left: 3D Visual Stage with Perspective Tilt */
 .visualContainer {
   position: relative;
-  background: #000000;
+  background: #050507;
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  min-height: 520px;
+  width: 100%;
+  min-height: 460px;
   min-width: 0;
   max-width: 100%;
   transform-style: preserve-3d;
@@ -297,6 +299,7 @@
   max-width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 62%;
   display: block;
   transform: translateZ(0);
 }
@@ -474,7 +477,7 @@
 
 /* Right: Architectural Monolith & Specifications */
 .detailsContainer {
-  padding: 3.5rem 3.75rem;
+  padding: 2.25rem 2.75rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -951,16 +954,19 @@
   .visualContainer {
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    min-height: 290px;
-    height: 290px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    height: auto;
     width: 100%;
     max-width: 100%;
     min-width: 0;
   }
 
   .visualFrame {
-    min-height: 290px;
-    height: 290px;
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    height: 100%;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -1052,16 +1058,19 @@
   }
 
   .visualContainer {
-    min-height: 240px;
-    height: 240px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    height: auto;
     width: 100%;
     max-width: 100%;
     min-width: 0;
   }
 
   .visualFrame {
-    min-height: 240px;
-    height: 240px;
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    height: 100%;
     width: 100%;
     max-width: 100%;
     min-width: 0;
