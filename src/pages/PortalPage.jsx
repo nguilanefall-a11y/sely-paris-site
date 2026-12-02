@@ -17,7 +17,7 @@ export default function PortalPage() {
     { key: 'london', label: t('cities.london', 'LONDON').toUpperCase(), bg: '/hero-bg.jpg' },
     { key: 'suisse', label: t('cities.suisse', 'SUISSE').toUpperCase(), bg: '/swiss_hero_bg.jpg' },
     { key: 'italie', label: t('cities.italie', 'ITALIE').toUpperCase(), bg: '/italie_hero_bg.jpg' },
-    { key: 'uae', label: t('cities.uae', 'ÉMIRATS (UAE)').toUpperCase(), bg: '/uae_hero_bg.jpg' },
+    { key: 'uae', label: t('cities.uae', 'DUBAÏ · ÉMIRATS (UAE)').toUpperCase(), bg: '/dubai/dubai-hero.jpg' },
     { key: 'usa', label: t('cities.usa', 'ÉTATS-UNIS (USA)').toUpperCase(), bg: '/usa_hero_bg.jpg' }
   ];
 

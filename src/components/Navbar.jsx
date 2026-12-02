@@ -36,6 +36,7 @@ export default function Navbar({ isHome }) {
 
   const getCityLogoLabel = (c) => {
     if (c === 'french-riviera') return 'RIVIERA';
+    if (c === 'uae') return 'DUBAÏ';
     return c.toUpperCase();
   };
 

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import styles from './Vehicle.module.css';
 import { getVehicleUI, getLocalizedVehicleData } from '../lib/vehicleTranslations';
+import { localizeVehicleImagesForCity } from '../lib/cityMedia';
 
 const FLEET_VEHICLES = [
   {
@@ -349,7 +350,7 @@ const AUTOPLAY_INTERVAL = 6000;
 
 export default function Vehicle() {
   const { i18n } = useTranslation();
-  const { getCityPath } = useCity();
+  const { city, getCityPath } = useCity();
   const navigate = useNavigate();
   const currentLang = i18n?.language?.split('-')[0] || 'fr';
   const vUi = useMemo(() => getVehicleUI(currentLang), [currentLang]);
@@ -384,18 +385,18 @@ export default function Vehicle() {
     glare: true
   });
 
-  // Filtered vehicles
+  // Filtered vehicles (localized images for current city, e.g. Dubai)
   const filteredVehicles = useMemo(() => {
-    if (filter === 'all') return FLEET_VEHICLES;
-    return FLEET_VEHICLES.filter(v => v.group === filter);
-  }, [filter]);
+    const base = filter === 'all' ? FLEET_VEHICLES : FLEET_VEHICLES.filter(v => v.group === filter);
+    return base.map(v => localizeVehicleImagesForCity(v, city));
+  }, [filter, city]);
 
-  // Reset index when filter changes
+  // Reset index when filter or city changes
   useEffect(() => {
     setCurrentIndex(0);
     setProgress(0);
     setActiveAngle('exterior');
-  }, [filter]);
+  }, [filter, city]);
 
   const currentVehicle = filteredVehicles[currentIndex] || filteredVehicles[0];
   const isMinibus = currentVehicle.id === 'sprinter-12' || currentVehicle.isMinibus || currentVehicle.group === 'minibus';
@@ -405,14 +406,14 @@ export default function Vehicle() {
   const displayedVehicle = useMemo(() => {
     let raw = currentVehicle;
     if (isMinibus) {
-      raw = {
+      raw = localizeVehicleImagesForCity({
         ...currentVehicle,
         ...activeMinibusConfig,
         id: activeMinibusConfig.id,
-      };
+      }, city);
     }
     return getLocalizedVehicleData(raw, currentLang);
-  }, [currentVehicle, isMinibus, activeMinibusConfig, currentLang]);
+  }, [currentVehicle, isMinibus, activeMinibusConfig, currentLang, city]);
 
   const currentImage = useMemo(() => {
     if (activeAngle === 'rear') return displayedVehicle.rearImage || displayedVehicle.image;

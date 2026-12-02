@@ -6,6 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Plane, Briefcase, Clock, Sparkles, ArrowRight, Shield } from 'lucide-react';
 import { usePerspectiveTilt } from '../hooks/usePerspectiveTilt';
+import { DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import styles from './Services.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -80,7 +81,8 @@ function ServiceMonolith({ service, index }) {
 }
 
 export default function Services() {
-  const { t, getCityPath } = useCity();
+  const { city, t, getCityPath } = useCity();
+  const isDubai = city === 'uae';
   const sectionRef = useRef(null);
 
   const services = [
@@ -90,7 +92,7 @@ export default function Services() {
       title: t('services.srv1_title', 'Transferts Aéroport & Gare'),
       desc: t('services.srv1_desc', 'Trajets directs et accueil nominatif avec pancarte aux aéroports CDG, Orly, Le Bourget et gares TGV.'),
       tag: t('services.tag1', 'PROTOCOLE AÉROPORTUAIRE'),
-      bgImage: '/airport_transfer_luxury.png'
+      bgImage: isDubai ? DUBAI_PAGE_MEDIA.services.transfer : '/airport_transfer_luxury.png'
     },
     {
       serviceKey: 'hourly',
@@ -98,7 +100,7 @@ export default function Services() {
       title: t('services.srv2_title', 'Voyages d\'Affaires'),
       desc: t('services.srv2_desc', 'Un salon de travail roulant feutré et connecté. Wi-Fi haut débit, chargeurs et discrétion diplomatique garantie.'),
       tag: t('services.tag2', 'EXECUTIVE & DIPLOMATIE'),
-      bgImage: '/experience_chauffeur_no_watch.png'
+      bgImage: isDubai ? DUBAI_PAGE_MEDIA.services.business : '/experience_chauffeur_no_watch.png'
     },
     {
       serviceKey: 'hourly',
@@ -106,7 +108,7 @@ export default function Services() {
       title: t('services.srv3_title', 'Chauffeur à la journée'),
       desc: t('services.srv3_desc', 'Un véhicule et un chauffeur dédiés pour quelques heures, la journée ou vos événements parisiens haute couture.'),
       tag: t('services.tag3', 'SUR-MESURE & ÉVÉNEMENTS'),
-      bgImage: '/louvre-chauffeur-hero.jpg'
+      bgImage: isDubai ? DUBAI_PAGE_MEDIA.services.hourly : '/louvre-chauffeur-hero.jpg'
     },
     {
       serviceKey: 'transfer',
@@ -114,7 +116,7 @@ export default function Services() {
       title: t('services.srv4_title', 'Attentions Particulières'),
       desc: t('services.srv4_desc', 'Service de bagagerie palace, bouteilles d\'eau minérale de prestige, confiseries et presse internationale sur demande.'),
       tag: t('services.tag4', 'STANDARDS DE PALACE'),
-      bgImage: '/experience_onboard.png'
+      bgImage: isDubai ? DUBAI_PAGE_MEDIA.services.palace : '/experience_onboard.png'
     }
   ];
 

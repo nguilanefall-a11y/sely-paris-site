@@ -4,12 +4,14 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import { DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import styles from './ExcellencePage.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ExcellencePage() {
-  const { t, getCityPath } = useCity();
+  const { city, t, getCityPath } = useCity();
+  const isDubai = city === 'uae';
   const sectionRef = useRef(null);
   const philosophyRef = useRef(null);
   const pillarsRef = useRef([]);
@@ -100,7 +102,7 @@ export default function ExcellencePage() {
       <PageHeader
         title={t('page_excellence.title')}
         subtitle={t('page_excellence.subtitle')}
-        image="/excellence_hero.png"
+        image={isDubai ? DUBAI_PAGE_MEDIA.excellenceHero : '/excellence_hero.png'}
       />
 
       {/* Philosophy */}
@@ -133,7 +135,11 @@ export default function ExcellencePage() {
       {/* Immersive */}
       <section className={styles.immersiveSection}>
         <div className={styles.immersiveImageWrapper}>
-          <img src={t('page_excellence.immersive_image', '/sclass_paris.png')} alt="Mercedes S-Class" className={styles.immersiveImage} />
+          <img
+            src={isDubai ? DUBAI_PAGE_MEDIA.excellenceImmersive : t('page_excellence.immersive_image', '/sclass_paris.png')}
+            alt={isDubai ? 'SELY Privé Dubaï' : 'Mercedes S-Class'}
+            className={styles.immersiveImage}
+          />
           <div className={styles.immersiveOverlay}></div>
         </div>
         <div className={styles.immersiveContent} ref={immersiveRef}>

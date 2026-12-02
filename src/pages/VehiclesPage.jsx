@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Users, Briefcase, ArrowRight, ShieldCheck } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { getVehicleUI, getLocalizedVehicleData } from '../lib/vehicleTranslations';
+import { localizeVehicleImagesForCity, DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import styles from './VehiclesPage.module.css';
 
 const VEHICLES_CATALOG = [
@@ -250,11 +251,12 @@ const VEHICLES_CATALOG = [
 ];
 
 export default function VehiclesPage() {
-  const { t, getCityPath, i18n } = useCity();
+  const { city, t, getCityPath, i18n } = useCity();
   const navigate = useNavigate();
   const currentLang = i18n?.language?.split('-')[0] || 'fr';
   const vUi = React.useMemo(() => getVehicleUI(currentLang), [currentLang]);
   const isFrench = currentLang === 'fr';
+  const isDubai = city === 'uae';
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [minibusFilter, setMinibusFilter] = useState('all'); // 'all' | 'vip' | 'standard'
@@ -273,20 +275,30 @@ export default function VehiclesPage() {
       return true;
     }
     return true;
-  });
+  }).map((v) => localizeVehicleImagesForCity(v, city));
 
   return (
     <div className={styles.page}>
       <PageHeader
-        title={isFrench ? 'Notre Flotte d\'Exception' : (vUi.suite || 'The Private Fleet')}
-        subtitle={isFrench ? 'L\'Excellence automobile à votre service' : 'Excellence, craftsmanship and absolute security'}
-        image="/sclass-main-new.jpg"
+        title={
+          isDubai
+            ? (isFrench ? 'Notre Flotte à Dubaï' : 'Our Dubai Fleet')
+            : (isFrench ? 'Notre Flotte d\'Exception' : (vUi.suite || 'The Private Fleet'))
+        }
+        subtitle={
+          isDubai
+            ? (isFrench ? 'Dubaï, Abu Dhabi & Émirats Arabes Unis' : 'Dubai, Abu Dhabi & United Arab Emirates')
+            : (isFrench ? 'L\'Excellence automobile à votre service' : 'Excellence, craftsmanship and absolute security')
+        }
+        image={isDubai ? DUBAI_PAGE_MEDIA.fleetHeader : '/sclass-main-new.jpg'}
       />
 
       <section className={styles.introSection}>
         <div className={styles.introContainer}>
           <span className={styles.introBadge}>
-            {isFrench ? 'COLLECTION PRIVÉE — PARIS & ÎLE-DE-FRANCE' : 'CURATED COLLECTION — PARIS & ÎLE-DE-FRANCE'}
+            {isDubai
+              ? (isFrench ? 'COLLECTION PRIVÉE — DUBAÏ & ÉMIRATS' : 'CURATED COLLECTION — DUBAI & UAE')
+              : (isFrench ? 'COLLECTION PRIVÉE — PARIS & ÎLE-DE-FRANCE' : 'CURATED COLLECTION — PARIS & ÎLE-DE-FRANCE')}
           </span>
           <p className={styles.introText}>
             {isFrench

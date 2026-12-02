@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { usePerspectiveTilt } from '../hooks/usePerspectiveTilt';
 import { ArrowRight, ShieldCheck, Clock, Award, MessageCircle } from 'lucide-react';
+import { DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import styles from './About.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,7 +19,7 @@ const WhatsAppIcon = () => (
 );
 
 export default function About() {
-  const { t, getCityPath } = useCity();
+  const { city, t, getCityPath } = useCity();
   const { i18n } = useTranslation();
   const navigate = useNavigate();
 
@@ -111,8 +112,8 @@ export default function About() {
               <div className={styles.imageOverflow}>
                 <img
                   ref={imageInnerRef}
-                  src="/sclass_paris.png"
-                  alt="SELY — Chauffeur Privé Paris Prestige"
+                  src={city === 'uae' ? DUBAI_PAGE_MEDIA.aboutImage : '/sclass_paris.png'}
+                  alt={city === 'uae' ? 'SELY — Chauffeur Privé Dubaï & Émirats' : 'SELY — Chauffeur Privé Paris Prestige'}
                   className={styles.image}
                   loading="lazy"
                 />

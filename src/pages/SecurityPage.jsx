@@ -11,10 +11,12 @@ import {
 import { useCity } from '../hooks/useCity';
 import { getFormAccessKey } from '../lib/formRouting';
 import { notificationEmailService } from '../services/notificationEmailService';
+import { DUBAI_VEHICLE_IMAGES, DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import styles from './SecurityPage.module.css';
 
 export default function SecurityPage() {
-  const { t, currentCity } = useCity();
+  const { city, t, currentCity } = useCity();
+  const isDubai = city === 'uae';
 
   // Contact form state
   const [formData, setFormData] = useState({
@@ -136,21 +138,21 @@ export default function SecurityPage() {
       name: 'Mercedes-Maybach & Classe S',
       category: t('security.fleet_cat1', 'Berlines Exécutives Sécurisées'),
       desc: t('security.fleet_desc1', 'Vitrage feuilleté surteinté anti-effraction, insonorisation d’art, salon grand confort et discrétion souveraine pour vos déplacements sensibles.'),
-      image: '/maybach-paris-luxury.jpg',
+      image: isDubai ? DUBAI_VEHICLE_IMAGES['maybach'] : '/maybach-paris-luxury.jpg',
       specs: [t('security.spec_tinted', 'Vitrage anti-effraction'), t('security.spec_wifi', 'Wi-Fi chiffré'), t('security.spec_quiet', 'Insonorisation totale')]
     },
     {
       name: 'Cadillac Escalade ESV & Range Rover',
       category: t('security.fleet_cat2', 'SUV d’Escorte & Protection Rapprochée'),
       desc: t('security.fleet_desc2', 'Gabarit statutaire protecteur, motricité intégrale et assise dominante pour le transport des équipages de sécurité et des bagages confidentiels.'),
-      image: '/cadillac-escalade-main.jpg',
+      image: isDubai ? DUBAI_VEHICLE_IMAGES['cadillac-escalade'] : '/cadillac-escalade-main.jpg',
       specs: [t('security.spec_allroad', 'Transmission intégrale'), t('security.spec_stature', 'Gabarit d’intervention'), t('security.spec_power', 'Puissance & motricité')]
     },
     {
       name: 'Mercedes Sprinter Lounge VIP',
       category: t('security.fleet_cat3', 'Transport Sécurisé de Délégation'),
       desc: t('security.fleet_desc3', 'Salon de commandement roulant permettant de déplacer délégations et entourages sous haute protection, avec cloisons occultantes et bureau sécurisé.'),
-      image: '/minibus-7-vip-interior.jpg',
+      image: isDubai ? DUBAI_VEHICLE_IMAGES['sprinter-7-vip'] : '/minibus-7-vip-interior.jpg',
       specs: [t('security.spec_lounge', 'Salon privé confidentiel'), t('security.spec_team', 'Jusqu’à 7 à 19 passagers'), t('security.spec_privacy', 'Occultation totale')]
     }
   ];

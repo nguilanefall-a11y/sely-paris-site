@@ -10,6 +10,7 @@ import {
 import { useCity } from '../hooks/useCity';
 import { getFormAccessKey } from '../lib/formRouting';
 import { notificationEmailService } from '../services/notificationEmailService';
+import { DUBAI_VEHICLE_IMAGES, DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import {
   trackPhoneCall,
   trackWhatsAppClick,
@@ -169,7 +170,25 @@ const EXECUTIVE_SERVICES = [
 ];
 
 export default function DedicatedChauffeurPage() {
-  const { getCityPath, currentCity } = useCity();
+  const { city, getCityPath, currentCity } = useCity();
+  const isDubai = city === 'uae';
+
+  const cityFleetChoices = React.useMemo(() => {
+    if (!isDubai) return FLEET_CHOICES;
+    const idMap = {
+      'Mercedes-Benz Classe S': DUBAI_VEHICLE_IMAGES['classe-s'],
+      'Mercedes-Maybach Classe S': DUBAI_VEHICLE_IMAGES['maybach'],
+      'Mercedes-Benz Classe E': DUBAI_VEHICLE_IMAGES['classe-e'],
+      'Range Rover Autobiography': DUBAI_VEHICLE_IMAGES['range-rover'],
+      'Mercedes-Benz Classe V Salon VIP': DUBAI_VEHICLE_IMAGES['classe-v'],
+      'BMW i5 100% Électrique': DUBAI_VEHICLE_IMAGES['bmw-i5'],
+      'Autres voitures au choix du dirigeant': DUBAI_PAGE_MEDIA.aboutImage,
+    };
+    return FLEET_CHOICES.map((v) => ({
+      ...v,
+      image: idMap[v.id] || v.image,
+    }));
+  }, [isDubai]);
 
   const [selectedPlan, setSelectedPlan] = useState('Direction Intégrale (6j/7 ou 7j/7)');
   const [activeVehicleIdx, setActiveVehicleIdx] = useState(0);
@@ -189,7 +208,7 @@ export default function DedicatedChauffeurPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const activeVehicle = FLEET_CHOICES[activeVehicleIdx];
+  const activeVehicle = cityFleetChoices[activeVehicleIdx] || cityFleetChoices[0];
 
   useEffect(() => {
     document.title = 'Chauffeur Dédié Dirigeant · Forfait Mensuel | SELY Privé Paris';
@@ -304,12 +323,12 @@ export default function DedicatedChauffeurPage() {
               <div className={styles.editorialFrame}>
                 <div className={styles.editorialFrameInner}>
                   <img
-                    src="/sclass-main-new.jpg"
-                    alt="Mercedes Classe S avec chauffeur dédié à Paris"
+                    src={isDubai ? DUBAI_PAGE_MEDIA.dedicatedHero : '/sclass-main-new.jpg'}
+                    alt={isDubai ? 'Mercedes Classe S avec chauffeur dédié à Dubaï' : 'Mercedes Classe S avec chauffeur dédié à Paris'}
                   />
                 </div>
                 <div className={styles.editorialCaption}>
-                  <span>Paris · Île-de-France</span>
+                  <span>{isDubai ? 'Dubaï · Abu Dhabi · Émirats' : 'Paris · Île-de-France'}</span>
                   <span>Mise à disposition mensuelle</span>
                 </div>
               </div>

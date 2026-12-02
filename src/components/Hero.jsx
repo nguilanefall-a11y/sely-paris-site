@@ -10,6 +10,7 @@ import {
   Car,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import styles from './Hero.module.css';
 
 const HERO_TEXTS = {
@@ -161,7 +162,14 @@ export default function Hero({ hideBottomNav = false }) {
 
   return (
     <section className={styles.heroSection}>
-      <div className={styles.bgImage} />
+      <div
+        className={styles.bgImage}
+        style={
+          currentCity === 'uae'
+            ? { backgroundImage: `url('${DUBAI_PAGE_MEDIA.heroBg}')` }
+            : undefined
+        }
+      />
       <div className={styles.vignetteOverlay} />
 
       {/* Main Lower Third */}

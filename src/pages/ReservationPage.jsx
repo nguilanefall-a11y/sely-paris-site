@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { useCity } from '../hooks/useCity';
+import { getCityVehicleImage } from '../lib/cityMedia';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAddressAutocomplete } from '../hooks/useAddressAutocomplete';
 import { formatDateISO, formatTimeHHMM, getEarliestBookingDateTime, validateBookingDateTime } from '../lib/bookingTime';
@@ -2669,7 +2670,7 @@ export default function ReservationPage() {
                           className={`${styles.vehicleSelectCard} ${isSelected ? styles.vehicleSelected : ''}`}
                         >
                           <div className={styles.vehicleImgBox}>
-                            <img src={qc.image} alt={qc.name} className={styles.vehicleImg} />
+                            <img src={getCityVehicleImage(qc.id, territoryKey, qc.image)} alt={qc.name} className={styles.vehicleImg} />
                             {isSelected && (
                               <div className={styles.vehicleCheckBadge}>
                                 <Check size={16} />
@@ -2871,7 +2872,7 @@ export default function ReservationPage() {
                           className={`${styles.vehicleSelectCard} ${isSelected ? styles.vehicleSelected : ''}`}
                         >
                           <div className={styles.vehicleImgBox}>
-                            <img src={v.image} alt={v.name} className={styles.vehicleImg} />
+                            <img src={getCityVehicleImage(v.id, territoryKey, v.image)} alt={v.name} className={styles.vehicleImg} />
                             {isSelected && (
                               <div className={styles.vehicleCheckBadge}>
                                 <Check size={16} />
@@ -3255,7 +3256,7 @@ export default function ReservationPage() {
 
                 {/* Vehicle header */}
                 <div className={styles.summaryVehicleHeader}>
-                  <img src={selectedVehicleData.image} alt={selectedVehicleData.name} className={styles.summaryVehicleThumb} />
+                  <img src={getCityVehicleImage(selectedVehicleData.id, territoryKey, selectedVehicleData.image)} alt={selectedVehicleData.name} className={styles.summaryVehicleThumb} />
                   <div className={styles.summaryVehicleDetails}>
                     <span className={styles.summaryTag}>{service === 'transfer' ? t('tunnel.summary_transfer', 'TRANSFERT PRIVÉ') : t('tunnel.summary_hourly', 'CHAUFFEUR À LA JOURNÉE')}</span>
                     <h3 className={styles.summaryVehicleTitle}>{selectedVehicleData.name}</h3>

@@ -15,11 +15,13 @@ import {
 import { useCity } from '../hooks/useCity';
 import { getFormAccessKey } from '../lib/formRouting';
 import { notificationEmailService } from '../services/notificationEmailService';
+import { DUBAI_PAGE_MEDIA } from '../lib/cityMedia';
 import { trackPhoneCall, trackWhatsAppClick, trackQuoteConversion } from '../lib/googleAds';
 import styles from './ContactPage.module.css';
 
 export default function ContactPage() {
-  const { t, getCityPath, currentCity } = useCity();
+  const { city, t, getCityPath, currentCity } = useCity();
+  const isDubai = city === 'uae';
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -75,11 +77,11 @@ export default function ContactPage() {
 
   return (
     <div className={styles.page}>
-      {/* Photo de fond Place Vendôme */}
+      {/* Photo de fond adaptée à la ville */}
       <div className={styles.heroBackdrop}>
         <img
-          src="/paris_hero_vendome.jpg"
-          alt="Chauffeur privé Place Vendôme Paris"
+          src={isDubai ? DUBAI_PAGE_MEDIA.contactHero : '/paris_hero_vendome.jpg'}
+          alt={isDubai ? 'Chauffeur privé de prestige à Dubaï' : 'Chauffeur privé Place Vendôme Paris'}
         />
       </div>
       <div className={styles.heroOverlay} />
@@ -96,7 +98,9 @@ export default function ContactPage() {
           >
             <h1 className={styles.pageTitle}>Contact & Réservation</h1>
             <p className={styles.pageSubtitle}>
-              Chauffeur privé de prestige à Paris · Service disponible 24h/24 et 7j/7
+              {isDubai
+                ? 'Chauffeur privé de prestige à Dubaï & Émirats · Service disponible 24h/24 et 7j/7'
+                : 'Chauffeur privé de prestige à Paris · Service disponible 24h/24 et 7j/7'}
             </p>
 
             {/* LE NUMÉRO EN GROS */}
